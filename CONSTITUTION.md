@@ -1,0 +1,376 @@
+# CONSTITUTION.md: learn-mcp Bootcamp (Build and Sell MCP Apps)
+
+Ye file mera rule book aur progress tracker hai. Har din kaam shuru karne se pehle isay parhna hai, aur kaam khatam karke update karna hai.
+
+Version: 2 (Zero-Cost workflow, Step 0 aur Step 1 ki details shamil)
+
+---
+
+## 1. Goal
+
+- Panaversity ka **learn-mcp** bootcamp (CCDV-F Part I) apne fork mein complete karna.
+- Mera fork: `github.com/Nasreen1717/learn-mcp`
+- Original repo (sirf parhne ke liye): `github.com/panaversity/learn-mcp`
+- Local folder (root): `C:\Users\abc\Documents\GitHub\learn-mcp`
+- **Deadline: Sunday 13 December 2026, 11:59 PM PKT**
+- Submission: bootcamp ke **submission form** se (link `SUBMITTING.md` mein), apne fork ke code ke saath.
+- Client (farzi): **Stockroom**. Steps 1 se 20 mein sales assistant, Step 21 mein capstone.
+
+### Realistic target (11 din)
+- Pehla target: **Foundation (Steps 1 se 4)**
+- Doosra target: **Professional (Steps 1 se 10)**, agar waqt mile
+- Advanced (21 steps) 125+ ghante ka hai, is deadline mein mushkil hai
+
+---
+
+## 2. Rules (kabhi todna nahi)
+
+1. **Pehle samjho, phir submit karo.** Agar main apna code explain nahi kar sakti, to wo submit nahi hoga.
+2. **Do not open pull requests** panaversity/learn-mcp par. Sirf apne fork mein kaam.
+3. **Secrets kabhi chat ya GitHub par nahi.** Keys sirf `.dev.vars` file mein. `.gitignore` check karna. Sirf `.dev.vars.example` (placeholders ke saath) commit hogi.
+4. **Commit, tag aur push main khud karungi** (GitHub Desktop se). AI kabhi commit nahi karega.
+5. Bootcamp ki apni files edit nahi karni: `README.md`, `AGENTS.md`, `SUBMITTING.md`, `.claude/skills/`, aur har step ka `README.md`. Apne notes har step ke folder ki `NOTES.md` mein.
+6. Sirf **test mode** accounts (Stripe test mode). Kisi client ya employer ka production account kabhi nahi.
+7. Har step tab complete hai jab wo **real Claude client mein chal kar dikhaye**, sirf parhna kaafi nahi.
+8. Neon free plan mein 10 branches hain. Har step ke grade hone ke baad us ki branch delete karni hai.
+9. **Failed test ya cross-tenant leak = step done nahi**, chahe code kitna bhi acha lage.
+
+---
+
+## 3. Zero-Cost AI Workflow (mera tareeqa)
+
+Ye bootcamp bina paid plan ke mumkin hai (ek student ne $0 mein complete kiya). Free ka matlab unlimited nahi, limits hongi.
+
+### Free tools
+| Kaam | Tool | Free limit |
+|---|---|---|
+| Hosting | Cloudflare Workers (free plan) | chhoti usage |
+| Database | Neon (free plan) | 10 branches per project |
+| Code save | GitHub | free |
+| Payment | Stripe **test mode** | asli paise nahi |
+| Domain | `*.workers.dev` free subdomain | custom domain par kharcha |
+| AI help | Free Claude chat (aur doosre free AI options) | message limit |
+
+### 6 aadatein (free AI se acha kaam lene ke liye)
+1. **Plan first:** AI ko code likhne se pehle plan aur file layout batane do.
+2. **Small pieces:** poora step ek saath nahi, ek ek chhota task.
+3. **Verify everything:** AI ka code khud parho aur chala kar check karo.
+4. **Fix errors:** poora error message copy karke AI ko dikhao, andaza nahi.
+5. **Right model:** har kaam ke liye munasib AI. Lambay code ke liye behtar model, chhote sawal ke liye halka.
+6. **Sabr:** free AI slow ho sakta hai aur limit khatam ho sakti hai. Log likho aur kal dobara.
+
+Sab se zaroori: **AI ki har baat sahi nahi hoti. Kaam AI se karwao, lekin result ki tasdeeq khud karo.**
+
+### Free AI ke options (README ka "Affordable Agentic AI Development" guide)
+Codex, OpenCode, direct model APIs aur local models ke options wahan hain. Limit khatam ho to inhein dekhna.
+
+### Free ki limits (yaad rakhna)
+- Free chat mein messages ki limit hai, lambi coding sessions ruk sakti hain.
+- Claude Code jaisa auto file edit nahi hoga, code khud paste karna hoga.
+- Step 17 se evals Anthropic API use karte hain, jis ka alag chhota kharcha hai.
+- Custom domain aur production use par kharcha aa sakta hai.
+
+---
+
+## 4. Prerequisites checklist
+
+- [x] GitHub Desktop install aur sign in
+- [x] Repo **Fork** kiya (`Nasreen1717/learn-mcp`)
+- [x] Fork **Clone** kiya (GitHub Desktop)
+- [x] Fork behavior: "For my own purposes" (Repository, Repository settings, Fork behavior)
+- [x] `CONSTITUTION.md` root folder mein rakhi
+- [ ] Node.js **24 ya naya** (LTS) + npm: `node --version` se check
+- [ ] Git install: `git --version` se check
+- [ ] Wrangler: `npx wrangler --version` (pehli baar `y` likhna)
+- [ ] VS Code install (code paste aur edit ke liye)
+- [ ] Cloudflare account (free)
+- [ ] Neon account (free, Step 5 se pehle kaafi)
+- [ ] ChatGPT account (custom MCP server test ke liye, plan par depend karta hai)
+- [ ] Fork sync: har step se pehle GitHub par "Sync fork, Update branch", phir GitHub Desktop mein Fetch origin aur Pull origin
+
+---
+
+## 5. Free chat ka daily workflow
+
+README ka suggested tareeqa Claude Projects aur Claude Code ka hai. Main free chat use kar rahi hoon, is liye:
+
+1. Naya chat kholo. **Section 11 ka "Resume Prompt"** paste karo.
+2. Jo step chal raha hai, uska `README.md` paste karo (Notepad mein kholo, Ctrl+A, Ctrl+C).
+3. Claude se kaho: "Pehle plan batao, phir complete ready-to-paste files do."
+4. Files VS Code mein apne step folder mein paste karo.
+5. Terminal mein commands chalao. Error ya screenshot chat mein bhejo.
+6. Step chalne ke baad **Claude aur ChatGPT mein test** karo. Screenshots save karo: `claude.png` aur `chatgpt.png` (us step ke folder mein).
+7. `NOTES.md` mein 3 lines likho (Section 8).
+8. GitHub Desktop mein review, commit, tag, push (Section 6).
+9. **Aaj ka kaam Section 10 (Daily Log) mein likho.**
+
+### Limit khatam hone par
+- Ruk jao, log mein likho kahan rukey: kaunsa step, kaunsi file, kaunsa error.
+- Agle din naye chat mein Resume Prompt + log ki last entry paste karo.
+- Har step ke liye **naya chat** behtar hai, taake limit kam khatam ho.
+
+---
+
+## 6. GitHub Desktop: kab chahiye
+
+Har waqt nahi. Sirf 3 jagah:
+
+1. **Step shuru karne se pehle:** sync (Fetch origin, Pull origin), sirf agar updates hon.
+2. **Step khatam hone par:** diff parho, commit karo, tag banao.
+3. **Push origin:** kaam GitHub par bhejna (deadline ke liye zaroori).
+
+Beech ka kaam: code **VS Code** mein, commands **terminal** mein, test **Claude/ChatGPT** mein.
+
+### Commit, tag, push (har step ke end par)
+1. Changes tab mein diff parho, ek line mein samjho kya badla.
+2. Summary likho (jaise `step-01: hello world mcp`), **Commit to main**.
+3. History tab, commit par right click, **Create Tag...**, naam `step-01-done`.
+4. **Push origin** (commit aur tag dono GitHub par jate hain).
+5. Apne fork ke GitHub page par check karo: commit history aur Tags mein nazar aaye.
+
+Roz kaam khatam karte waqt ek baar commit aur push karna acha hai, kaam safe rehta hai.
+
+---
+
+## 7. Roadmap: 21 Steps
+
+Har step ke folder mein README hai. Pehle us ke **"Stockroom's ask"** aur **"Learn first"** parho.
+
+### Step 0: Readiness Check (graded nahi, lekin pehle karna)
+Folder: `step-00-readiness-check`. 7 chhote self-tests. Pass to skip reading, fail to book sections parho aur dobara test.
+
+- [ ] **Check 1, Git/GitHub:** fork, clone, commit, tag, push. Test: `NOTES.md` banao, commit summary `step-00: readiness check`, tag `step-00-done`, push, GitHub par dono dikhein.
+- [ ] **Check 2, Terminal:** `node --version`, `npm --version`, `git --version`, `npx wrangler --version` sab version dikhayein (Node 24+). Environment variable test: `$env:STOCKROOM_ENV = "dev"` (PowerShell), phir `echo $env:STOCKROOM_ENV`. Nayi window mein dobara echo karo, kuch nahi aayega (kyun? kyunke variable sirf us window ke liye tha).
+- [ ] **Check 3, TypeScript parhna:** `checkStock` function ke 3 sawal. Jawab: (1) `{ ok: false, message: "sku and a positive whole quantity are required" }` kyunke 2.5 whole number nahi. (2) `await` kyunke `fetch` promise deta hai. (3) 404 par `{ ok: false, message: "Stock service answered 404" }`.
+- [ ] **Check 4, HTTP/JSON:** `curl.exe -i https://api.github.com/repos/panaversity/learn-mcp` (Windows mein `curl.exe`). Status code, `content-type`, `default_branch` batao. Repo na ho to 404.
+- [ ] **Check 5, SQL:** JOIN + WHERE + GROUP BY query ka result: ek row, `Karachi Foods | 500`.
+- [ ] **Check 6, Secrets:** `.gitignore` mein `.dev.vars` dhundo. Local mein `.dev.vars`, production mein `wrangler secret put`. Key galti se push ho jaye to **pehle key rotate karo** (nayi banao, purani revoke).
+- [ ] **Check 7, Claude project:** README Claude Projects maangta hai. **Free plan mein ye nahi**, is liye `NOTES.md` mein likhna: "free chat use kar rahi hoon, Projects available nahi". README khud kehta hai ke Projects na hon to Code tab use karo, wo bhi paid hai, is liye ye check us tareeqe se skip.
+- [ ] `step-00-readiness-check/NOTES.md`: tool versions + 7 checks ki table (Check, Passed?, What I read) + aakhir mein 3 reflection lines. Commit, tag `step-00-done`, push.
+
+### Milestone 1: Remote MCP server (Steps 1 se 4), Foundation level
+- [ ] **Step 1, step-01-hello-world:** Cloudflare par minimal remote MCP server (details neeche Section 7A)
+- [ ] **Step 2, step-02-tool-design:** Achhe tools design karna
+- [ ] **Step 3, step-03-resources-and-prompts:** Resources aur prompts, kab tool ke bajaye inhein use karein
+- [ ] **Step 4, step-04-auth:** Better Auth + D1, sign-in, companies (tenants), roles
+
+### Milestone 2: Multi-tenant business data (Steps 5 se 8)
+- [ ] **Step 5, step-05-relational-databases:** Neon Postgres, sales schema (3NF), read-only tools
+- [ ] **Step 6, step-06-neon-production:** Hyperdrive, paginated aur transactional tools, row-level security
+- [ ] **Step 7, step-07-multi-tenancy:** Tenant isolation, har call mein tenant context, cross-tenant tests
+- [ ] **Step 8, step-08-semantic-search-pgvector:** pgvector search, citations ya "nahi pata" (abstain), question set
+
+### Milestone 3: Screens aur skills (Steps 9 se 10), Professional level yahan khatam
+- [ ] **Step 9, step-09-generative-ui-mcp-apps:** Fixed React widgets, model chunta hai, tool data bharta hai
+- [ ] **Step 10, step-10-skills-over-mcp:** Skills server se serve karna (halka step)
+
+### Milestone 4: State aur lambay kaam (Steps 11 se 15)
+- [ ] **Step 11:** Durable Objects (drafts, rate limits)
+- [ ] **Step 12:** Queues (bulk imports, retries)
+- [ ] **Step 13:** Cloudflare Workflows (multi-step jobs)
+- [ ] **Step 14:** Tasks (halka)
+- [ ] **Step 15:** Events (halka)
+
+### Milestone 5: Production (Steps 16 se 18)
+- [ ] **Step 16:** Security hardening (least-privilege, elicitation, prompt injection, audit)
+- [ ] **Step 17:** Testing, evals, observability (Anthropic API ka chhota kharcha)
+- [ ] **Step 18:** Deploy aur test (claude.ai, Claude Desktop, ChatGPT)
+
+### Milestone 6: Product (Steps 19 se 21), Advanced level
+- [ ] **Step 19:** Intent-driven dashboard
+- [ ] **Step 20:** Billing (Stripe test mode)
+- [ ] **Step 21:** Capstone MCP app
+
+### Extra (zaroori reading)
+- [ ] "Sell the work, not the software" (4 short pages, The AI Agent Factory book). Ek baar shuru mein, ek baar capstone se pehle.
+
+---
+
+## 7A. Step 1 ki details: Hello World MCP Server
+
+**Stockroom's ask:** Stockroom ko saboot chahiye ke uske customers Claude aur ChatGPT se aapke server tak pohanch sakte hain. Ek live `/mcp` URL aur 2 working tools wo saboot hain.
+
+**Kya banana hai:**
+- Worker ka naam: `learn-mcp-step-01` (deploy hoga `*.workers.dev` par)
+- 2 tools: `greet` (required `name` string, greeting wapas) aur `get_time` (optional IANA `timezone`, current time)
+- TypeScript, Cloudflare Workers, Streamable HTTP, **auth abhi nahi**
+- Server `/mcp` par `createMcpHandler` (agents/mcp/server) aur MCP SDK v2 se. `McpAgent` (purani class) use nahi karni.
+- Handler module level par ek baar, aur har request par factory naya `McpServer` banaye aur tools register kare. Request ki koi cheez module scope mein nahi rakhni (server stateless hai).
+
+**Zaroori concepts (ek line mein):**
+- Host = Claude/ChatGPT, client = host ke andar, server = mera code
+- Remote server = HTTPS URL (Streamable HTTP), local = stdio
+- Tool = function jo model call kare (name, description, input schema)
+- Stateless: har request alag, sessions nahi. Jo yaad rakhna ho wo store (KV, D1, Neon) mein.
+
+**Build ke 8 kaam (README ke prompts ka khulasa):**
+1. Plan aur file layout (code se pehle). Sab code `step-01-hello-world/` mein.
+2. Scaffold: `package.json`, `tsconfig`, wrangler config, server entry. TypeScript 7 sirf type-check ke liye. `compatibility_date` aaj ki date. `typecheck` script: `wrangler types && tsc`. Step ki `README.md` ko haath nahi lagana.
+3. Tools: `greet` aur `get_time`, saaf descriptions aur schemas.
+4. Local chalao aur **MCP Inspector** se tools dekho aur call karo.
+5. Vitest test: 20 concurrent `greet` calls, har response mein apna naam. Samjho: server module level par ek baar bana to kya toot-ta.
+6. `wrangler login`, phir `wrangler deploy`. **Deploy se pehle ruk kar samjho**, deploy aur secrets khud approve karna.
+7. Claude (claude.ai/Desktop) aur ChatGPT mein custom connector add karo, `greet` call karwao.
+8. Review aur `NOTES.md`.
+
+**Free plan mein kaise:** README ke prompts Claude Code ke liye hain. Free chat mein ye prompt paste karo (Section 11 ke saath):
+```
+Step 1 ka README paste kiya hai. Pehle plan aur file layout batao (code se
+pehle). Phir ek ek kaam ke liye complete ready-to-paste files do: package.json,
+tsconfig.json, wrangler.jsonc aur src/index.ts. Har file ek ya do line mein
+samjhao. Windows PowerShell commands do.
+```
+
+**Step 1 submission checklist:**
+- [ ] Fork sync hai
+- [ ] Sab code `step-01-hello-world/` mein aur fork par push
+- [ ] Koi secret commit nahi (sirf `.dev.vars.example`)
+- [ ] Apne Cloudflare account par deploy, `/mcp` URL chalta hai
+- [ ] Claude (claude.ai ya Desktop) mein chalta hai
+- [ ] ChatGPT (custom MCP server) mein chalta hai
+- [ ] Screenshots `claude.png` aur `chatgpt.png` isi step folder mein (private cheezein crop karo), `greet` call dikhate hue
+- [ ] `NOTES.md` ki **pehli line live `/mcp` URL** ho
+- [ ] `NOTES.md` ke end mein 3 reflection lines
+- [ ] Tag `step-01-done` push
+- [ ] Submission form (fork URL, last step, live server URL)
+
+---
+
+## 8. Har step ka Done Checklist
+
+- [ ] Step README ka **Stockroom's ask** parha
+- [ ] Code likha aur local mein chala
+- [ ] Step ke tests pass
+- [ ] Deploy hua (sirf jab step kahe)
+- [ ] Claude mein test, `claude.png` save
+- [ ] ChatGPT mein test, `chatgpt.png` save
+- [ ] `NOTES.md` mein 3 lines: **kya seekha**, **kya mushkil tha aur kaise solve hua**, **agla kya khud seekhungi**
+- [ ] Step 8 se aage: tenant-isolation check pass
+- [ ] GitHub Desktop mein diff parha, commit
+- [ ] Tag `step-NN-done`, Push origin
+- [ ] Neon branch delete (grade hone ke baad)
+- [ ] Main is step ka code **apne alfaaz mein explain kar sakti hoon**
+
+Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekha nahi.
+
+---
+
+## 9. Progress Tracker
+
+| Step | Status | Tag | Date | Notes |
+|---|---|---|---|---|
+| Setup | Done | | 2 Dec | Fork, clone, GitHub Desktop |
+| 0 | Done | | 4 Dec | Pushed on github |
+| 1 | In Progress | 4 Dec |  |
+| 2 | Not started | | | |
+| 3 | Not started | | | |
+| 4 | Not started | | | |
+| 5 | Not started | | | |
+| 6 | Not started | | | |
+| 7 | Not started | | | |
+| 8 | Not started | | | |
+| 9 | Not started | | | |
+| 10 | Not started | | | |
+
+Status values: Not started / In progress / Blocked / Done
+
+### Suggested schedule (11 din)
+| Din | Target |
+|---|---|
+| 2 se 3 Dec | Setup, Step 0, Step 1 shuru |
+| 4 Dec | Step 1 deploy aur test, Step 2 |
+| 5 Dec | Step 3 |
+| 6 se 7 Dec | Step 4 (auth sab se mushkil) |
+| 8 Dec | Foundation complete, submission check |
+| 9 se 11 Dec | Step 5 se 8 (jitna ho sake) |
+| 12 Dec | Final check, tags, secrets check |
+| 13 Dec | **Submit (11:59 PM se pehle, jaldi karein)** |
+
+---
+
+## 10. Daily Log
+
+Har din ek entry. Limit khatam ho to yahin likho kahan ruki.
+
+```
+Date:
+Step:
+Aaj kya hua:
+Kahan ruki (file / command / error):
+Kal sab se pehle kya karna hai:
+```
+
+### Log entries
+
+```
+Date: 2 Dec 2026
+Step: Setup, Step 0 shuru
+Aaj kya hua: Fork, GitHub Desktop install, clone ho gaya. CONSTITUTION.md root mein rakhi.
+Kahan ruki: Step 0 Check 2 (terminal versions) abhi karna hai.
+Kal sab se pehle: Open in Command Prompt se 4 version commands chalana.
+```
+
+---
+
+## 11. Resume Prompt (naye chat mein paste karna)
+
+```
+Main Panaversity ka learn-mcp bootcamp (Build and Sell MCP Apps, CCDV-F Part I)
+apne fork (Nasreen1717/learn-mcp) mein kar rahi hoon. Deadline 13 December 2026,
+11:59 PM PKT. Main free Claude chat use kar rahi hoon (paid plan nahi), Windows,
+PowerShell.
+
+Mere rules:
+- Roman Urdu mein, concise jawab, em dash nahi
+- Complete ready-to-paste code files do, partial edits nahi
+- Step by step terminal guidance do
+- Pehle plan batao, phir code
+- Code explain bhi karo, mujhe usay samajhna hai (beginner hoon)
+- Main khud commit/push karti hoon (GitHub Desktop), tum nahi
+- Secrets kabhi chat mein nahi, sirf .dev.vars mein
+- Error aaye to main poora error paste karungi
+- Stack: TypeScript, Cloudflare Workers, Better Auth + D1, Neon Postgres,
+  pgvector, Zod 4, Stripe test mode
+
+Abhi main Step __ par hoon. Meri last log entry:
+[yahan CONSTITUTION.md ki last Daily Log entry paste karo]
+
+Step ka README:
+[yahan step ka README paste karo]
+```
+
+---
+
+## 12. Agar atak jao
+
+1. Error ka **poora text** copy karo (screenshot bhi theek hai).
+2. Batao: kaunsa step, kaunsi command, kaunsi file.
+3. Bootcamp repo mein pehle open issues search karo. Prompt ya link kharab ho to issue banao (key ya token kabhi paste nahi karna).
+4. Fork sync karo, ho sakta hai fix aa chuka ho.
+5. Aaj nahi hua to log likho aur kal dobara try karo.
+
+---
+
+## 13. Important links
+
+- Original repo: github.com/panaversity/learn-mcp
+- Mera fork: github.com/Nasreen1717/learn-mcp
+- Cloudflare Workers docs, Workers KV, D1, Hyperdrive
+- Neon docs (connection pooling, branching)
+- Better Auth docs (MCP plugin, organization plugin)
+- MCP spec version: 2026-07-28
+- Costs guide: README mein "What it costs" aur "Costs and cleanup"
+- Free AI tools guide: "Affordable Agentic AI Development" (README mein link)
+- Submission: `SUBMITTING.md` aur submission form (link usi file mein)
+
+---
+
+## 14. End of bootcamp: final check
+
+- [ ] Har finished step ka tag push ho chuka
+- [ ] Screenshots (`claude.png`, `chatgpt.png`) har step folder mein
+- [ ] `NOTES.md` har step mein
+- [ ] Fork mein koi secret ya `.dev.vars` push nahi hui
+- [ ] `SUBMITTING.md` dobara parha
+- [ ] Submission form deadline se pehle bhar diya
+- [ ] Project defence: apne code ka short walkthrough aur ek tenant-isolation decision apne alfaaz mein record kiya (milestone ke end par)

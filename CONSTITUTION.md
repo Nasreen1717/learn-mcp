@@ -260,8 +260,8 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 | Step | Status | Tag | Date | Notes |
 |---|---|---|---|---|
 | Setup | Done | | 2 Dec | Fork, clone, GitHub Desktop |
-| 0 | Done | | 4 Dec | Pushed on github |
-| 1 | In Progress | 4 Dec |  |
+| 0 | Done | | 4 Dec | Readiness check |
+| 1 | Done | 5 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
 | 2 | Not started | | | |
 | 3 | Not started | | | |
 | 4 | Not started | | | |
@@ -277,9 +277,9 @@ Status values: Not started / In progress / Blocked / Done
 ### Suggested schedule (11 din)
 | Din | Target |
 |---|---|
-| 2 se 3 Dec | Setup, Step 0, Step 1 shuru |
+| 2 se | Setup, Step 0, Step 1 shuru |
 | 4 Dec | Step 1 deploy aur test, Step 2 |
-| 5 Dec | Step 3 |
+| 5 Dec | | 5 Dec | Step 3 |
 | 6 se 7 Dec | Step 4 (auth sab se mushkil) |
 | 8 Dec | Foundation complete, submission check |
 | 9 se 11 Dec | Step 5 se 8 (jitna ho sake) |
@@ -303,7 +303,11 @@ Kal sab se pehle kya karna hai:
 ### Log entries
 
 ```
-Date: 2 Dec 2026
+Date: 5 Dec 2026
+Step: Step 1 (hello world), Done
+Aaj kya hua: wrangler login, deploy (nasreen-learn.workers.dev), Inspector, Claude aur ChatGPT test, screenshots, NOTES.md, commit, tag step-01-done, push, form submit.
+Kahan ruki: Kahin nahi.
+Kal sab se pehle: Fork sync (Sync fork, phir Fetch aur Pull origin), phir Step 2 ka README paste karna.
 Step: Setup, Step 0 shuru
 Aaj kya hua: Fork, GitHub Desktop install, clone ho gaya. CONSTITUTION.md root mein rakhi.
 Kahan ruki: Step 0 Check 2 (terminal versions) abhi karna hai.

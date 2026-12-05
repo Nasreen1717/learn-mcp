@@ -2,7 +2,7 @@
 
 Ye file mera rule book aur progress tracker hai. Har din kaam shuru karne se pehle isay parhna hai, aur kaam khatam karke update karna hai.
 
-Version: 2 (Zero-Cost workflow, Step 0 aur Step 1 ki details shamil)
+Version: 3 (Zero-Cost workflow, Step 0 aur Step 1 ki details, SUBMITTING.md ki grading, defence aur tag rules shamil)
 
 ---
 
@@ -13,7 +13,7 @@ Version: 2 (Zero-Cost workflow, Step 0 aur Step 1 ki details shamil)
 - Original repo (sirf parhne ke liye): `github.com/panaversity/learn-mcp`
 - Local folder (root): `C:\Users\abc\Documents\GitHub\learn-mcp`
 - **Deadline: Sunday 13 December 2026, 11:59 PM PKT**
-- Submission: bootcamp ke **submission form** se (link `SUBMITTING.md` mein), apne fork ke code ke saath.
+- Submission: **ek hi baar, form se** (https://forms.gle/u1m8F7UjDJxk3J9M6), kaam fork se judge hota hai. Details Section 15 mein.
 - Client (farzi): **Stockroom**. Steps 1 se 20 mein sales assistant, Step 21 mein capstone.
 
 ### Realistic target (11 din)
@@ -34,6 +34,10 @@ Version: 2 (Zero-Cost workflow, Step 0 aur Step 1 ki details shamil)
 7. Har step tab complete hai jab wo **real Claude client mein chal kar dikhaye**, sirf parhna kaafi nahi.
 8. Neon free plan mein 10 branches hain. Har step ke grade hone ke baad us ki branch delete karni hai.
 9. **Failed test ya cross-tenant leak = step done nahi**, chahe code kitna bhi acha lage.
+10. **Tag final hai.** Push ke baad tag move ya delete nahi. Fix chahiye to commit karo aur naya tag `step-01-done-v2` lagao (grader sab se high version parhta hai).
+11. **Automatic fail:** kisi aur company ka data nazar aana (cross-tenant leak), commit hui secret jo rotate nahi ki, server URL par na milna, ya kisi aur student ka code copy.
+12. **Server chalta rehna chahiye** jab tak step grade na ho. Har step ka live `/mcp` URL us step ki `NOTES.md` ke **top** par.
+13. Screenshots commit karne se pehle private cheezein crop karo (email, doosri chats, keys), kyunke fork public hai. Screenshots tag se pehle commit hon.
 
 ---
 
@@ -152,34 +156,34 @@ Folder: `step-00-readiness-check`. 7 chhote self-tests. Pass to skip reading, fa
 - [ ] **Step 1, step-01-hello-world:** Cloudflare par minimal remote MCP server (details neeche Section 7A)
 - [ ] **Step 2, step-02-tool-design:** Achhe tools design karna
 - [ ] **Step 3, step-03-resources-and-prompts:** Resources aur prompts, kab tool ke bajaye inhein use karein
-- [ ] **Step 4, step-04-auth:** Better Auth + D1, sign-in, companies (tenants), roles
+- [ ] **Step 4, step-04-auth:** Better Auth + D1, sign-in, companies (tenants), roles **[Defence video zaroori]**
 
 ### Milestone 2: Multi-tenant business data (Steps 5 se 8)
 - [ ] **Step 5, step-05-relational-databases:** Neon Postgres, sales schema (3NF), read-only tools
 - [ ] **Step 6, step-06-neon-production:** Hyperdrive, paginated aur transactional tools, row-level security
 - [ ] **Step 7, step-07-multi-tenancy:** Tenant isolation, har call mein tenant context, cross-tenant tests
-- [ ] **Step 8, step-08-semantic-search-pgvector:** pgvector search, citations ya "nahi pata" (abstain), question set
+- [ ] **Step 8, step-08-semantic-search-pgvector:** pgvector search, citations ya "nahi pata" (abstain), question set **[Defence video zaroori]**
 
 ### Milestone 3: Screens aur skills (Steps 9 se 10), Professional level yahan khatam
 - [ ] **Step 9, step-09-generative-ui-mcp-apps:** Fixed React widgets, model chunta hai, tool data bharta hai
-- [ ] **Step 10, step-10-skills-over-mcp:** Skills server se serve karna (halka step)
+- [ ] **Step 10, step-10-skills-over-mcp:** Skills server se serve karna (halka step) **[Defence video zaroori]**
 
 ### Milestone 4: State aur lambay kaam (Steps 11 se 15)
 - [ ] **Step 11:** Durable Objects (drafts, rate limits)
 - [ ] **Step 12:** Queues (bulk imports, retries)
 - [ ] **Step 13:** Cloudflare Workflows (multi-step jobs)
 - [ ] **Step 14:** Tasks (halka)
-- [ ] **Step 15:** Events (halka)
+- [ ] **Step 15:** Events (halka) **[Defence video zaroori]**
 
 ### Milestone 5: Production (Steps 16 se 18)
 - [ ] **Step 16:** Security hardening (least-privilege, elicitation, prompt injection, audit)
 - [ ] **Step 17:** Testing, evals, observability (Anthropic API ka chhota kharcha)
-- [ ] **Step 18:** Deploy aur test (claude.ai, Claude Desktop, ChatGPT)
+- [ ] **Step 18:** Deploy aur test (claude.ai, Claude Desktop, ChatGPT) **[Defence video zaroori]**
 
 ### Milestone 6: Product (Steps 19 se 21), Advanced level
 - [ ] **Step 19:** Intent-driven dashboard
 - [ ] **Step 20:** Billing (Stripe test mode)
-- [ ] **Step 21:** Capstone MCP app
+- [ ] **Step 21:** Capstone MCP app **[Defence video zaroori]**
 
 ### Extra (zaroori reading)
 - [ ] "Sell the work, not the software" (4 short pages, The AI Agent Factory book). Ek baar shuru mein, ek baar capstone se pehle.
@@ -261,7 +265,7 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 |---|---|---|---|---|
 | Setup | Done | | 2 Dec | Fork, clone, GitHub Desktop |
 | 0 | Done | | 4 Dec | Readiness check |
-| 1 | Done | 5 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
+| 1 | Done | step-01-done | 5 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
 | 2 | Not started | | | |
 | 3 | Not started | | | |
 | 4 | Not started | | | |
@@ -279,7 +283,7 @@ Status values: Not started / In progress / Blocked / Done
 |---|---|
 | 2 se | Setup, Step 0, Step 1 shuru |
 | 4 Dec | Step 1 deploy aur test, Step 2 |
-| 5 Dec | | 5 Dec | Step 3 |
+| 5 Dec | Step 3 |
 | 6 se 7 Dec | Step 4 (auth sab se mushkil) |
 | 8 Dec | Foundation complete, submission check |
 | 9 se 11 Dec | Step 5 se 8 (jitna ho sake) |
@@ -308,6 +312,8 @@ Step: Step 1 (hello world), Done
 Aaj kya hua: wrangler login, deploy (nasreen-learn.workers.dev), Inspector, Claude aur ChatGPT test, screenshots, NOTES.md, commit, tag step-01-done, push, form submit.
 Kahan ruki: Kahin nahi.
 Kal sab se pehle: Fork sync (Sync fork, phir Fetch aur Pull origin), phir Step 2 ka README paste karna.
+
+Date: 2 Dec 2026
 Step: Setup, Step 0 shuru
 Aaj kya hua: Fork, GitHub Desktop install, clone ho gaya. CONSTITUTION.md root mein rakhi.
 Kahan ruki: Step 0 Check 2 (terminal versions) abhi karna hai.
@@ -349,7 +355,7 @@ Step ka README:
 
 1. Error ka **poora text** copy karo (screenshot bhi theek hai).
 2. Batao: kaunsa step, kaunsi command, kaunsi file.
-3. Bootcamp repo mein pehle open issues search karo. Prompt ya link kharab ho to issue banao (key ya token kabhi paste nahi karna).
+3. Bootcamp repo mein pehle open issues search karo. Prompt ya link kharab ho to issue banao (title mein step ka naam, kya try kiya, key ya token kabhi paste nahi karna). Issues sirf sawal ke liye hain, kaam kabhi PR ya issue se submit nahi hota.
 4. Fork sync karo, ho sakta hai fix aa chuka ho.
 5. Aaj nahi hua to log likho aur kal dobara try karo.
 
@@ -365,16 +371,70 @@ Step ka README:
 - MCP spec version: 2026-07-28
 - Costs guide: README mein "What it costs" aur "Costs and cleanup"
 - Free AI tools guide: "Affordable Agentic AI Development" (README mein link)
-- Submission: `SUBMITTING.md` aur submission form (link usi file mein)
+- Submission form: https://forms.gle/u1m8F7UjDJxk3J9M6
+- Submission rules: `SUBMITTING.md` (Section 15 mein khulasa)
 
 ---
 
 ## 14. End of bootcamp: final check
 
-- [ ] Har finished step ka tag push ho chuka
+- [ ] Har finished step ka tag push ho chuka (tags move ya delete nahi kiye)
+- [ ] Har step ki `NOTES.md` ke top par live `/mcp` URL, aur server abhi bhi chal raha hai
 - [ ] Screenshots (`claude.png`, `chatgpt.png`) har step folder mein
 - [ ] `NOTES.md` har step mein
 - [ ] Fork mein koi secret ya `.dev.vars` push nahi hui
 - [ ] `SUBMITTING.md` dobara parha
 - [ ] Submission form deadline se pehle bhar diya
-- [ ] Project defence: apne code ka short walkthrough aur ek tenant-isolation decision apne alfaaz mein record kiya (milestone ke end par)
+- [ ] Project defence video (milestone steps 4, 8, 10, 15, 18, 21): link `NOTES.md` mein aur form mein (Section 15)
+
+---
+
+## 15. SUBMITTING.md ka khulasa
+
+### Form
+- Link: https://forms.gle/u1m8F7UjDJxk3J9M6 (FDE Hackathon ka form bhi yahi hai)
+- Deadline: **Sunday 13 Dec 2026, 11:59 PM PKT**. Deadline tak response edit ho sakta hai, to jitna ho submit karo, phir update karti raho.
+- Pehle sab push karo, phir form bharo. Form mein file upload nahi, sab fork se parha jata hai.
+- Fields: naam aur contact, university, roll number ya student ID; fork URL; last completed step; us step ka live MCP URL (`https://learn-mcp-step-NN.<subdomain>.workers.dev/mcp`); defence video link (optional, sirf milestone steps par).
+- **Pull request kabhi nahi** (band ho jati hai). Sawal ho to issue.
+
+### Har finished step ke liye fork mein
+- Code committed aur pushed, tag `step-NN-done`
+- `claude.png` aur `chatgpt.png` step folder mein (zyada chahiye to `claude-2.png`), submission checklist ke mutabiq
+- `NOTES.md`: top par live `/mcp` URL, milestone step par defence link, aakhir mein 3 reflection lines
+
+### Deploy
+- **Cloudflare:** har step ka apna Worker `learn-mcp-step-NN`, taake step 2 deploy karne se step 1 replace na ho
+- **Neon:** step 5 se har step ki apni branch (`step-05`, `step-06`...), pehla prompt khud banata hai. Grade ke baad delete kar sakti hoon.
+- **Claude aur ChatGPT:** deployed server ko custom connector / custom MCP server ki tarah add karna
+
+### Grading (har step 10 mein se, **pass 7**)
+Grader dekhta hai: `step-NN-done` tag ka code, screenshots, live server (aakhri step ke liye form wala URL, pehle steps ke liye `NOTES.md` wala).
+
+| Criterion | Marks | Check |
+|---|---|---|
+| Works in Claude | 2 | Tools claude.ai ya Desktop mein chalein, `claude.png` |
+| Works in ChatGPT | 2 | Custom MCP server ki tarah, `chatgpt.png`. Unsupported extension ho to `NOTES.md` mein status aur fallback |
+| Builds what the step asks | 2 | "What you will build" aur "Submission checklist" sab maujood |
+| Design aur code quality | 1 | Saaf tool names, descriptions, schemas, annotations, recoverable errors, Worker memory mein state nahi |
+| Security aur tenant isolation | 2 | Koi secret git mein nahi, inputs validate, har data access signed-in user aur company tak scoped (step 4 se). Step 7 se cross-tenant suite pass |
+| NOTES.md | 1 | Apne alfaaz mein kya banaya, choices, kaise chalana, plus 3 reflection lines |
+
+### Project defence (steps 4, 8, 10, 15, 18, 21)
+- Milestone steps par defence **pass/fail** hai. Defence ke baghair step pass nahi, chahe marks kitne bhi hon. Fail defence ek baar dobara record ho sakti hai.
+- Screen recording, apni awaaz mein, **max 5 min** (capstone 10 min). Link jo bina sign-in khule (unlisted YouTube, Loom, shared Google Drive). Link `NOTES.md` mein aur form mein.
+- 4 cheezein apne alfaaz mein:
+  1. **It works:** step Claude ya ChatGPT mein chalta hua, 1 minute se kam
+  2. **One tool, end to end:** tag ka code khol kar ek tool call input schema se auth aur tenant context se data tak, aur wapas model tak follow karna
+  3. **One tenant-isolation decision:** company kahan se aati hai (tool input se **kabhi nahi**), kya doosri company ka data rokta hai, kaunsa test prove karta hai. Step 4 mein: user ki company kaise chuni jati hai aur notes ki keys kaise scope hoti hain.
+  4. **One change you made:** AI ne kuch propose kiya jo maine badla, refuse kiya ya fix kiya, aur kyun
+- **Script parh kar nahi, bol kar.** Grader kisi bhi student se random live defence bhi maang sakta hai.
+
+### Capstone (step 21), 20 mein se, **pass 14** (pehle 10 mein se kam az kam 7)
+Upar ke 10 marks plus 10 aur: requirements table ki har **Core** row (3), justified extras bina client need ke technology ke (2), evaluation results (2), `CLIENT.md` acceptance tests ke saath (1), architecture aur handover notes (1), demo video 3 min (1). Demo client ko product dikhata hai, defence grader ko code samjhati hai (alag, 10 min). `NOTES.md` mein required-reading paragraph bhi chahiye ("Sell the work, not the software" aur uske baad 3 pages parh kar: pehle kaunsi service, kisko, kis price per result). Is ke marks nahi, lekin iske baghair capstone incomplete.
+
+### Automatic fail (step ya capstone)
+Cross-tenant leak (ya step 20 se doosri company ka plan ya usage badalna), rotate na ki hui committed secret, URL par server na milna, doosre student ka code. Capstone par billing ho to ek company ka doosri ka plan ya charge ban jana bhi.
+
+### Secret commit ho jaye to
+Foran **rotate** karo (nayi key ya password). Commit delete karna kaafi nahi, fork public hai. Secrets `wrangler secret put` se, local `.dev.vars` mein. `.gitignore` ki `.dev.vars`, `node_modules/`, `.wrangler/` lines mat hatana.

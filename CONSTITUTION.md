@@ -266,7 +266,7 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 | Setup | Done | | 2 Dec | Fork, clone, GitHub Desktop |
 | 0 | Done | | 4 Dec | Readiness check |
 | 1 | Done | step-01-done | 5 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
-| 2 | Not started | | | |
+| 2 | Done |step-02-done  |6 Dec |Deployed, Claude aur ChatGPT mein test, form submit |
 | 3 | Not started | | | |
 | 4 | Not started | | | |
 | 5 | Not started | | | |

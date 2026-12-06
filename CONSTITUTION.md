@@ -2,7 +2,7 @@
 
 Ye file mera rule book aur progress tracker hai. Har din kaam shuru karne se pehle isay parhna hai, aur kaam khatam karke update karna hai.
 
-Version: 3 (Zero-Cost workflow, Step 0 aur Step 1 ki details, SUBMITTING.md ki grading, defence aur tag rules shamil)
+Version: 4 (Zero-Cost workflow, Step 0 aur Step 1 ki details, SUBMITTING.md ki grading, defence aur tag rules, Step 1 se 3 done)
 
 ---
 
@@ -153,9 +153,9 @@ Folder: `step-00-readiness-check`. 7 chhote self-tests. Pass to skip reading, fa
 - [ ] `step-00-readiness-check/NOTES.md`: tool versions + 7 checks ki table (Check, Passed?, What I read) + aakhir mein 3 reflection lines. Commit, tag `step-00-done`, push.
 
 ### Milestone 1: Remote MCP server (Steps 1 se 4), Foundation level
-- [ ] **Step 1, step-01-hello-world:** Cloudflare par minimal remote MCP server (details neeche Section 7A)
-- [ ] **Step 2, step-02-tool-design:** Achhe tools design karna
-- [ ] **Step 3, step-03-resources-and-prompts:** Resources aur prompts, kab tool ke bajaye inhein use karein
+- [x] **Step 1, step-01-hello-world:** Cloudflare par minimal remote MCP server (details neeche Section 7A)
+- [x] **Step 2, step-02-tool-design:** Achhe tools design karna
+- [x] **Step 3, step-03-resources-and-prompts:** Resources aur prompts, kab tool ke bajaye inhein use karein
 - [ ] **Step 4, step-04-auth:** Better Auth + D1, sign-in, companies (tenants), roles **[Defence video zaroori]**
 
 ### Milestone 2: Multi-tenant business data (Steps 5 se 8)
@@ -266,8 +266,8 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 | Setup | Done | | 2 Dec | Fork, clone, GitHub Desktop |
 | 0 | Done | | 4 Dec | Readiness check |
 | 1 | Done | step-01-done | 5 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
-| 2 | Done |step-02-done  |6 Dec |Deployed, Claude aur ChatGPT mein test, form submit |
-| 3 | Not started | | | |
+| 2 | Done | step-02-done | 6 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
+| 3 | Done | step-03-done | 6 Dec | Resources (note://{id}), prompt summarize_notes, list-changed notification, Claude aur ChatGPT mein test |
 | 4 | Not started | | | |
 | 5 | Not started | | | |
 | 6 | Not started | | | |
@@ -307,6 +307,12 @@ Kal sab se pehle kya karna hai:
 ### Log entries
 
 ```
+Date: 6 Dec 2026
+Step: Step 2 (tool design) final, Step 3 (resources and prompts), Done
+Aaj kya hua: Step 2 ka ChatGPT test, screenshots, commit, tag step-02-done, form update. Step 3: step-02 code copy, naya KV namespace learn-mcp-step-03-notes, resource template note://{id}, prompt summarize_notes, list-changed notification (handler.notify.resourcesChanged), local Inspector aur curl test, deploy (learn-mcp-step-03.nasreen-learn.workers.dev), Claude aur ChatGPT test, NOTES.md, commit, tag step-03-done, push.
+Kahan ruki: Kahin nahi. (Terminal galat folder mein tha, repo folder mein ja kar theek hua.)
+Kal sab se pehle: Fork sync (Sync fork, phir Fetch aur Pull origin), phir Step 4 (auth) ka README paste karna.
+
 Date: 5 Dec 2026
 Step: Step 1 (hello world), Done
 Aaj kya hua: wrangler login, deploy (nasreen-learn.workers.dev), Inspector, Claude aur ChatGPT test, screenshots, NOTES.md, commit, tag step-01-done, push, form submit.

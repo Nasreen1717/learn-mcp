@@ -1,0 +1,21 @@
+{
+	"name": "learn-mcp-step-04",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-06",
+	"alias": {
+		"zod/v4": "zod"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "4e928c5fca1746b0b5e682c66580e2ce"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "learn-mcp-step-04-auth",
+			"database_id": "8e9fc0c1-7bed-47bd-87f6-ce05afa32f08"
+		}
+	]
+}

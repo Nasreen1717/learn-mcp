@@ -1,0 +1,118 @@
+// Sign-in aur consent ke pages. Ye sirf HTML hain, koi dynamic text server par nahi judta.
+// Browser mein JS URL ki "signed query" (location.search) wapas Better Auth ko bhejti hai,
+// taake wo authorization flow wahin se aage chalaye.
+
+const STYLE = `
+body{font-family:system-ui,sans-serif;max-width:380px;margin:60px auto;padding:0 16px}
+h1{font-size:22px}label{display:block;margin-top:12px;font-size:14px}
+input{width:100%;padding:8px;margin-top:4px;box-sizing:border-box}
+button{margin-top:16px;padding:10px 14px;cursor:pointer}
+.link{background:none;border:none;color:#0645ad;text-decoration:underline;padding:0}
+#msg{color:#b00020;margin-top:12px;font-size:14px}
+dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0 0;word-break:break-all}
+`;
+
+export function signInPage(): string {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in</title><style>${STYLE}</style></head>
+<body>
+<h1 id="title">Sign in</h1>
+<form id="f">
+  <div id="nameRow" hidden>
+    <label>Name <input id="name" autocomplete="name"></label>
+  </div>
+  <label>Email <input id="email" type="email" required autocomplete="email"></label>
+  <label>Password <input id="password" type="password" minlength="8" required autocomplete="current-password"></label>
+  <button id="btn" type="submit">Sign in</button>
+  <button id="toggle" class="link" type="button">Create an account</button>
+</form>
+<p id="msg"></p>
+<script>
+var q = location.search.slice(1);
+var mode = "in";
+function el(id) { return document.getElementById(id); }
+function setMode(m) {
+  mode = m;
+  el("title").textContent = m === "in" ? "Sign in" : "Create account";
+  el("btn").textContent = m === "in" ? "Sign in" : "Create account";
+  el("toggle").textContent = m === "in" ? "Create an account" : "I already have an account";
+  el("nameRow").hidden = m === "in";
+  el("name").required = m === "up";
+}
+el("toggle").addEventListener("click", function () { setMode(mode === "in" ? "up" : "in"); });
+
+async function post(path, body) {
+  var r = await fetch("/api/auth" + path, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  var data = null;
+  try { data = await r.json(); } catch (e) {}
+  return { ok: r.ok, data: data };
+}
+
+el("f").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  el("msg").textContent = "";
+  var email = el("email").value;
+  var password = el("password").value;
+  if (mode === "up") {
+    var up = await post("/sign-up/email", { name: el("name").value, email: email, password: password });
+    if (!up.ok) { el("msg").textContent = (up.data && up.data.message) || "Sign up failed"; return; }
+  }
+  var body = { email: email, password: password };
+  if (q) body.oauth_query = q;
+  var res = await post("/sign-in/email", body);
+  if (!res.ok) { el("msg").textContent = (res.data && res.data.message) || "Sign in failed"; return; }
+  if (res.data && res.data.url) { location.href = res.data.url; }
+  else { el("msg").textContent = "Signed in. You can go back to your app."; }
+});
+</script>
+</body></html>`;
+}
+
+export function consentPage(): string {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Allow access</title><style>${STYLE}</style></head>
+<body>
+<h1>Allow access?</h1>
+<p>An app wants to use your notes. Check the details below.</p>
+<dl>
+  <dt>App (client ID)</dt><dd id="client"></dd>
+  <dt>Sends you back to</dt><dd id="redirect"></dd>
+  <dt>Permissions asked</dt><dd id="scope"></dd>
+</dl>
+<button id="allow">Allow</button>
+<button id="deny">Deny</button>
+<p id="msg"></p>
+<script>
+var q = location.search.slice(1);
+var p = new URLSearchParams(location.search);
+function el(id) { return document.getElementById(id); }
+// textContent istemal hota hai (innerHTML nahi), kyunke ye values client ne chuni hain.
+el("client").textContent = p.get("client_id") || "(unknown)";
+el("redirect").textContent = p.get("redirect_uri") || "(unknown)";
+el("scope").textContent = p.get("scope") || "(none)";
+
+async function answer(accept) {
+  el("msg").textContent = "";
+  var r = await fetch("/api/auth/oauth2/consent", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ accept: accept, oauth_query: q })
+  });
+  var data = null;
+  try { data = await r.json(); } catch (e) {}
+  if (r.ok && data && data.url) { location.href = data.url; }
+  else { el("msg").textContent = (data && data.message) || "Something went wrong"; }
+}
+el("allow").addEventListener("click", function () { answer(true); });
+el("deny").addEventListener("click", function () { answer(false); });
+</script>
+</body></html>`;
+}

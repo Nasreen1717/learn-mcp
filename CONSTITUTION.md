@@ -2,7 +2,7 @@
 
 Ye file mera rule book aur progress tracker hai. Har din kaam shuru karne se pehle isay parhna hai, aur kaam khatam karke update karna hai.
 
-Version: 4 (Zero-Cost workflow, Step 0 aur Step 1 ki details, SUBMITTING.md ki grading, defence aur tag rules, Step 1 se 3 done)
+Version: 6 (Zero-Cost workflow, Step 0 aur Step 1 ki details, SUBMITTING.md ki grading, defence aur tag rules, Step 1 se 4 done, Step 5 ki details, 9 Dec status check)
 
 ---
 
@@ -17,7 +17,7 @@ Version: 4 (Zero-Cost workflow, Step 0 aur Step 1 ki details, SUBMITTING.md ki g
 - Client (farzi): **Stockroom**. Steps 1 se 20 mein sales assistant, Step 21 mein capstone.
 
 ### Realistic target (11 din)
-- Pehla target: **Foundation (Steps 1 se 4)**
+- **Foundation (Steps 1 se 4): DONE (8 Dec)**
 - Doosra target: **Professional (Steps 1 se 10)**, agar waqt mile
 - Advanced (21 steps) 125+ ghante ka hai, is deadline mein mushkil hai
 
@@ -83,13 +83,13 @@ Codex, OpenCode, direct model APIs aur local models ke options wahan hain. Limit
 - [x] Fork **Clone** kiya (GitHub Desktop)
 - [x] Fork behavior: "For my own purposes" (Repository, Repository settings, Fork behavior)
 - [x] `CONSTITUTION.md` root folder mein rakhi
-- [ ] Node.js **24 ya naya** (LTS) + npm: `node --version` se check
-- [ ] Git install: `git --version` se check
-- [ ] Wrangler: `npx wrangler --version` (pehli baar `y` likhna)
-- [ ] VS Code install (code paste aur edit ke liye)
-- [ ] Cloudflare account (free)
-- [ ] Neon account (free, Step 5 se pehle kaafi)
-- [ ] ChatGPT account (custom MCP server test ke liye, plan par depend karta hai)
+- [x] Node.js **24 ya naya** (LTS) + npm: `node --version` se check
+- [x] Git install: `git --version` se check
+- [x] Wrangler: `npx wrangler --version` (pehli baar `y` likhna)
+- [x] VS Code install (code paste aur edit ke liye)
+- [x] Cloudflare account (free)
+- [ ] Neon account (free, **Step 5 se pehle zaroori**)
+- [x] ChatGPT account (custom MCP server test ke liye, plan par depend karta hai)
 - [ ] Fork sync: har step se pehle GitHub par "Sync fork, Update branch", phir GitHub Desktop mein Fetch origin aur Pull origin
 
 ---
@@ -143,23 +143,23 @@ Har step ke folder mein README hai. Pehle us ke **"Stockroom's ask"** aur **"Lea
 ### Step 0: Readiness Check (graded nahi, lekin pehle karna)
 Folder: `step-00-readiness-check`. 7 chhote self-tests. Pass to skip reading, fail to book sections parho aur dobara test.
 
-- [ ] **Check 1, Git/GitHub:** fork, clone, commit, tag, push. Test: `NOTES.md` banao, commit summary `step-00: readiness check`, tag `step-00-done`, push, GitHub par dono dikhein.
-- [ ] **Check 2, Terminal:** `node --version`, `npm --version`, `git --version`, `npx wrangler --version` sab version dikhayein (Node 24+). Environment variable test: `$env:STOCKROOM_ENV = "dev"` (PowerShell), phir `echo $env:STOCKROOM_ENV`. Nayi window mein dobara echo karo, kuch nahi aayega (kyun? kyunke variable sirf us window ke liye tha).
-- [ ] **Check 3, TypeScript parhna:** `checkStock` function ke 3 sawal. Jawab: (1) `{ ok: false, message: "sku and a positive whole quantity are required" }` kyunke 2.5 whole number nahi. (2) `await` kyunke `fetch` promise deta hai. (3) 404 par `{ ok: false, message: "Stock service answered 404" }`.
-- [ ] **Check 4, HTTP/JSON:** `curl.exe -i https://api.github.com/repos/panaversity/learn-mcp` (Windows mein `curl.exe`). Status code, `content-type`, `default_branch` batao. Repo na ho to 404.
-- [ ] **Check 5, SQL:** JOIN + WHERE + GROUP BY query ka result: ek row, `Karachi Foods | 500`.
-- [ ] **Check 6, Secrets:** `.gitignore` mein `.dev.vars` dhundo. Local mein `.dev.vars`, production mein `wrangler secret put`. Key galti se push ho jaye to **pehle key rotate karo** (nayi banao, purani revoke).
-- [ ] **Check 7, Claude project:** README Claude Projects maangta hai. **Free plan mein ye nahi**, is liye `NOTES.md` mein likhna: "free chat use kar rahi hoon, Projects available nahi". README khud kehta hai ke Projects na hon to Code tab use karo, wo bhi paid hai, is liye ye check us tareeqe se skip.
-- [ ] `step-00-readiness-check/NOTES.md`: tool versions + 7 checks ki table (Check, Passed?, What I read) + aakhir mein 3 reflection lines. Commit, tag `step-00-done`, push.
+- [x] **Check 1, Git/GitHub:** fork, clone, commit, tag, push. Test: `NOTES.md` banao, commit summary `step-00: readiness check`, tag `step-00-done`, push, GitHub par dono dikhein.
+- [x] **Check 2, Terminal:** `node --version`, `npm --version`, `git --version`, `npx wrangler --version` sab version dikhayein (Node 24+). Environment variable test: `$env:STOCKROOM_ENV = "dev"` (PowerShell), phir `echo $env:STOCKROOM_ENV`. Nayi window mein dobara echo karo, kuch nahi aayega (kyun? kyunke variable sirf us window ke liye tha).
+- [x] **Check 3, TypeScript parhna:** `checkStock` function ke 3 sawal. Jawab: (1) `{ ok: false, message: "sku and a positive whole quantity are required" }` kyunke 2.5 whole number nahi. (2) `await` kyunke `fetch` promise deta hai. (3) 404 par `{ ok: false, message: "Stock service answered 404" }`.
+- [x] **Check 4, HTTP/JSON:** `curl.exe -i https://api.github.com/repos/panaversity/learn-mcp` (Windows mein `curl.exe`). Status code, `content-type`, `default_branch` batao. Repo na ho to 404.
+- [x] **Check 5, SQL:** JOIN + WHERE + GROUP BY query ka result: ek row, `Karachi Foods | 500`.
+- [x] **Check 6, Secrets:** `.gitignore` mein `.dev.vars` dhundo. Local mein `.dev.vars`, production mein `wrangler secret put`. Key galti se push ho jaye to **pehle key rotate karo** (nayi banao, purani revoke).
+- [x] **Check 7, Claude project:** README Claude Projects maangta hai. **Free plan mein ye nahi**, is liye `NOTES.md` mein likhna: "free chat use kar rahi hoon, Projects available nahi". README khud kehta hai ke Projects na hon to Code tab use karo, wo bhi paid hai, is liye ye check us tareeqe se skip.
+- [x] `step-00-readiness-check/NOTES.md`: tool versions + 7 checks ki table (Check, Passed?, What I read) + aakhir mein 3 reflection lines. Commit, tag `step-00-done`, push.
 
 ### Milestone 1: Remote MCP server (Steps 1 se 4), Foundation level
 - [x] **Step 1, step-01-hello-world:** Cloudflare par minimal remote MCP server (details neeche Section 7A)
 - [x] **Step 2, step-02-tool-design:** Achhe tools design karna
 - [x] **Step 3, step-03-resources-and-prompts:** Resources aur prompts, kab tool ke bajaye inhein use karein
-- [ ] **Step 4, step-04-auth:** Better Auth + D1, sign-in, companies (tenants), roles **[Defence video zaroori]**
+- [x] **Step 4, step-04-auth:** Better Auth + D1, sign-in, companies (tenants), roles **[Defence video zaroori]** (defence video done, form submit)
 
 ### Milestone 2: Multi-tenant business data (Steps 5 se 8)
-- [ ] **Step 5, step-05-relational-databases:** Neon Postgres, sales schema (3NF), read-only tools
+- [ ] **Step 5, step-05-relational-databases:** Neon Postgres, sales schema (3NF), read-only tools (details Section 7B) **<- ab yahan**
 - [ ] **Step 6, step-06-neon-production:** Hyperdrive, paginated aur transactional tools, row-level security
 - [ ] **Step 7, step-07-multi-tenancy:** Tenant isolation, har call mein tenant context, cross-tenant tests
 - [ ] **Step 8, step-08-semantic-search-pgvector:** pgvector search, citations ya "nahi pata" (abstain), question set **[Defence video zaroori]**
@@ -240,6 +240,65 @@ samjhao. Windows PowerShell commands do.
 
 ---
 
+## 7B. Step 5 ki details: Relational Databases aur Normal Forms (Neon)
+
+**Stockroom's ask:** Notes kaafi nahi. Customers sales ke sawal poochna chahte hain ("pichle mahine sab se zyada kis ne khareeda?") aur unki history ek messy spreadsheet mein aati hai. Neon mein proper sales database banao jis se model jawab de sake.
+
+**Pehle parho (Agent Factory book):** 19.1, 19.2, 19.3, 19.5, Field guide F5 aur F1, F2, 19.6. Optional: 18.8.
+
+**Kya banana hai:**
+- Step 4 ka server, ab Neon Postgres ke saath. Worker ka naam `learn-mcp-step-05`.
+- Driver: **pg (node-postgres)**. Hyperdrive Step 6 mein aayega.
+- **Auth D1 mein hi rahega.** KV notes tools aur `NOTES` binding **hat jayenge**, un ki jagah sales data.
+- Numbered migrations (`db/migrations/`) aur ek chhota migration runner (npm script) jo record rakhe kaunsi chali.
+- `staging.flat_sales`: ek saal ki flat sales (har order line ek row, customer aur product ki details har row mein repeat, kuch rows mein ek cell mein kai products).
+- Normalized 3NF design: `customers`, `categories`, `products`, `orders`, `order_items`. Har row ka `org_id` (Step 4 ki company), aur key mein bhi (jaise `(org_id, order_id)`, foreign keys mein bhi `org_id`). Plus NOT NULL, CHECK, UNIQUE constraints.
+- `unit_price` `order_items` mein **jaan boojh kar copy** (sale price catalog price badalne se na badle).
+- Demo company ka sample data, aur seed script jo meri apni company mein copy kare.
+- 3 read-only tools (fixed parameterized SQL, model se SQL kabhi nahi, `readOnlyHint`, har tool signed-in user ki company tak scoped):
+  - `describe_schema`: tables, columns, keys
+  - `answer_business_question`: 10 named questions (monthly_revenue, top_products, best customers...)
+  - `compare_designs`: same sawal flat table aur normalized tables par, anomalies dikhaye
+
+**Zaroori concepts (ek line mein):**
+- Primary key = row ki pehchan. Foreign key = doosri table ki row ki taraf ishara.
+- 1NF: ek cell mein ek value. 2NF: composite key mein har column poori key par depend. 3NF: koi column kisi doosre non-key column par depend nahi.
+- Migration = numbered SQL file jo schema ek baar, tarteeb se badle. Purani file edit nahi, naya migration.
+- Query mein input kabhi string jor kar nahi, parameter se (SQL injection).
+
+**Neon setup (khud karna, Claude ke paas account access nahi):**
+1. Neon project banao.
+2. Branch `step-05` banao, phir `step-05` se ek `dev` branch (experiment ke liye).
+3. Connection string sirf `.dev.vars` aur `wrangler secret put` mein. Chat ya GitHub par kabhi nahi.
+
+**Free chat ke liye 8 kaam (order mein):**
+1. Step 4 code `step-05-relational-databases/` mein copy (AGENTS.md ka "Copying a step"), `learn-mcp-step-05` ke naam se.
+2. Plan: Neon + pg, KV notes hatana, migration runner, tests (asli test DB, mock nahi).
+3. Neon connect: secret, `pg` Client par error listener, migration runner script.
+4. Pehli migration: `staging.flat_sales`, phir update, insert, delete anomaly queries se dekhna.
+5. Normalize: 1NF, 2NF, 3NF ek ek migration. NOTES.md mein walkthrough aur **Mermaid ER diagram**.
+6. 3 tools.
+7. Fresh Neon branch par migrations, secret set, deploy (deploy se pehle ruk kar samjho).
+8. Claude aur ChatGPT test, screenshots, NOTES.md.
+
+**Practice questions (optional, graded nahi):** README ke 10 sawal bina AI ke hal karo, `NOTES.md` mein ek line likho (jaise `Practice: 1 B, 2 D...`). Step 22 (exam) hamare target mein nahi.
+
+**Step 5 submission checklist:**
+- [ ] Fork sync hai
+- [ ] Sab code `step-05-relational-databases/` mein aur push
+- [ ] Koi secret commit nahi (Neon connection string bhi nahi, sirf `.dev.vars.example`)
+- [ ] Cloudflare par deploy, `/mcp` URL chalta hai
+- [ ] Migrations fresh Neon branch par saaf chalti hain
+- [ ] NOTES.md mein 1NF, 2NF, 3NF walkthrough aur ER diagram
+- [ ] Claude mein chalta hai, ChatGPT mein chalta hai
+- [ ] `claude.png` aur `chatgpt.png` (schema explain aur business question dikhate hue, private cheezein crop)
+- [ ] NOTES.md ki **pehli line live `/mcp` URL**
+- [ ] NOTES.md ke end mein 3 reflection lines
+- [ ] Tag `step-05-done` push
+- [ ] Form update (fork URL, last step, live server URL)
+
+---
+
 ## 8. Har step ka Done Checklist
 
 - [ ] Step README ka **Stockroom's ask** parha
@@ -268,8 +327,8 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 | 1 | Done | step-01-done | 5 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
 | 2 | Done | step-02-done | 6 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
 | 3 | Done | step-03-done | 6 Dec | Resources (note://{id}), prompt summarize_notes, list-changed notification, Claude aur ChatGPT mein test |
-| 4 | Not started | | | |
-| 5 | Not started | | | |
+| 4 | Done | step-04-done | 8 Dec | Better Auth + D1, companies, roles, defence video, form submit |
+| 5 | Next (9 Dec shuru) | | | Neon + 3NF, Section 7B |
 | 6 | Not started | | | |
 | 7 | Not started | | | |
 | 8 | Not started | | | |
@@ -284,8 +343,8 @@ Status values: Not started / In progress / Blocked / Done
 | 2 se | Setup, Step 0, Step 1 shuru |
 | 4 Dec | Step 1 deploy aur test, Step 2 |
 | 5 Dec | Step 3 |
-| 6 se 7 Dec | Step 4 (auth sab se mushkil) |
-| 8 Dec | Foundation complete, submission check |
+| 6 se 8 Dec | Step 4 (auth sab se mushkil), **done 8 Dec** |
+| 8 Dec | Foundation complete, submission check (**done**) |
 | 9 se 11 Dec | Step 5 se 8 (jitna ho sake) |
 | 12 Dec | Final check, tags, secrets check |
 | 13 Dec | **Submit (11:59 PM se pehle, jaldi karein)** |
@@ -305,6 +364,22 @@ Kal sab se pehle kya karna hai:
 ```
 
 ### Log entries
+
+```
+Date: 9 Dec 2026
+Step: Step 5 shuru karne se pehle status check
+Aaj kya hua: Step 4 confirm: step-04-auth folder mein code, NOTES.md, claude.png, claude-4.png, chatgpt.png, .dev.vars maujood. GitHub par 5 tags. Step 5 README parha aur samjha (Neon, 1NF/2NF/3NF, 3 read-only tools).
+Kahan ruki: Kahin nahi. Neon account, Neon project/branches (step-05, dev) aur fork sync abhi baqi.
+Kal sab se pehle: Fork sync (GitHub par Sync fork, phir Fetch aur Pull origin), Neon account aur project banana, phir naye chat mein Resume Prompt + Step 5 README + AGENTS.md "Copying a step" + step-04-auth/wrangler.jsonc paste karna.
+```
+
+```
+Date: 8 Dec 2026
+Step: Step 4 (auth), Done
+Aaj kya hua: Step 4 complete, defence video bani, link NOTES.md mein, push, form submit. CONSTITUTION update, Step 5 README parha.
+Kahan ruki: Kahin nahi.
+Kal sab se pehle: Fork sync (Sync fork, phir Fetch aur Pull origin), Neon project aur branches (step-05, dev), phir Step 5 shuru (Section 7B). AGENTS.md ka "Copying a step" section aur step-04-auth/wrangler.jsonc naye chat mein paste karna.
+```
 
 ```
 Date: 6 Dec 2026

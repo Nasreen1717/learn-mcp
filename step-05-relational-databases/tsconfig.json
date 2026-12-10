@@ -1,14 +1,14 @@
 {
-    "compilerOptions": {
-      "target": "ES2022",
-      "module": "ES2022",
-      "moduleResolution": "bundler",
-      "isolatedModules": true,
-      "strict": true,
-      "noEmit": true,
-      "skipLibCheck": true,
-      "lib": ["ES2022"],
-      "types": ["./worker-configuration.d.ts", "node"]
-    },
-    "include": ["src", "test"]
-  }
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "isolatedModules": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": ["ES2022"],
+    "types": ["node"]
+  },
+  "include": ["src", "test", "cloudflare.config.ts", ".cloudflare/types/index.d.ts"]
+}

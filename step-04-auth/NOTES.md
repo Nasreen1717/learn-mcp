@@ -1,6 +1,6 @@
 https://learn-mcp-step-04.nasreen-learn.workers.dev/mcp
 
-Defence video: https://canva.link/learn-mcp-step-4-nasreen
+Defence video: https://youtu.be/U5roGGkBGRw
 
 # Step 4: Auth
 

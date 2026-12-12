@@ -12,6 +12,7 @@ export default defineConfig({
 			}),
 			BETTER_AUTH_SECRET: bindings.secret(),
 			BETTER_AUTH_URL: bindings.secret(),
+			DATABASE_URL: bindings.secret(),
 		},
 	},
 });

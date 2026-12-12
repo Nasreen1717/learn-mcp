@@ -7,6 +7,8 @@ import { z } from "zod";
 import { createAuth } from "./auth";
 import { routeAuth } from "./routes";
 import { requireAdmin } from "./roles";
+import { registerSalesTools } from "./sales-tools";
+import { query } from "./db";
 
 // Workers mein auth instance har request par naya banta hai. Better Auth andar promises
 // yaad rakhta hai, aur Worker doosri request mein purani request ka promise settle nahi hone deta.
@@ -76,6 +78,9 @@ function createServer(context?: { authInfo?: AuthInfo }): McpServer {
       return { content: [{ type: "text", text }], structuredContent: { members } };
     },
   );
+
+  // Step 05: sales data par teen read-only tools (Neon). orgId token se aati hai, input se kabhi nahi.
+  registerSalesTools(server, { orgId, query });
 
   return server;
 }

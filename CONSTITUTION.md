@@ -2,7 +2,7 @@
 
 Ye file mera rule book aur progress tracker hai. Har din kaam shuru karne se pehle isay parhna hai, aur kaam khatam karke update karna hai.
 
-Version: 6 (Zero-Cost workflow, Step 0 aur Step 1 ki details, SUBMITTING.md ki grading, defence aur tag rules, Step 1 se 4 done, Step 5 ki details, 9 Dec status check)
+Version: 7 (16 Dec: no deadline, semester plan, free route, 2 skills, Step 5 status)
 
 ---
 
@@ -12,14 +12,14 @@ Version: 6 (Zero-Cost workflow, Step 0 aur Step 1 ki details, SUBMITTING.md ki g
 - Mera fork: `github.com/Nasreen1717/learn-mcp`
 - Original repo (sirf parhne ke liye): `github.com/panaversity/learn-mcp`
 - Local folder (root): `C:\Users\abc\Documents\GitHub\learn-mcp`
-- **Deadline: Sunday 13 December 2026, 11:59 PM PKT**
+- **Deadline: koi nahi. Jab free hon, tab kaam (16 Dec 2026 ka faisla)**
 - Submission: **ek hi baar, form se** (https://forms.gle/u1m8F7UjDJxk3J9M6), kaam fork se judge hota hai. Details Section 15 mein.
 - Client (farzi): **Stockroom**. Steps 1 se 20 mein sales assistant, Step 21 mein capstone.
 
-### Realistic target (11 din)
+### Target (apni raftaar se)
 - **Foundation (Steps 1 se 4): DONE (8 Dec)**
-- Doosra target: **Professional (Steps 1 se 10)**, agar waqt mile
-- Advanced (21 steps) 125+ ghante ka hai, is deadline mein mushkil hai
+- Agla: **Professional (Steps 5 se 10)**
+- Phir Advanced (Steps 11 se 21) aur Exam (22 se 24), agar chahun
 
 ---
 
@@ -121,7 +121,7 @@ Har waqt nahi. Sirf 3 jagah:
 
 1. **Step shuru karne se pehle:** sync (Fetch origin, Pull origin), sirf agar updates hon.
 2. **Step khatam hone par:** diff parho, commit karo, tag banao.
-3. **Push origin:** kaam GitHub par bhejna (deadline ke liye zaroori).
+3. **Push origin:** kaam GitHub par bhejna (backup aur grading ke liye zaroori).
 
 Beech ka kaam: code **VS Code** mein, commands **terminal** mein, test **Claude/ChatGPT** mein.
 
@@ -328,7 +328,7 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 | 2 | Done | step-02-done | 6 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
 | 3 | Done | step-03-done | 6 Dec | Resources (note://{id}), prompt summarize_notes, list-changed notification, Claude aur ChatGPT mein test |
 | 4 | Done | step-04-done | 8 Dec | Better Auth + D1, companies, roles, defence video, form submit |
-| 5 | Next (9 Dec shuru) | | | Neon + 3NF, Section 7B |
+| 5 | In progress | | 11 Dec | 3NF migration (004_3nf.sql) tak done, tables populated. Baqi: tools, deploy, test |
 | 6 | Not started | | | |
 | 7 | Not started | | | |
 | 8 | Not started | | | |
@@ -337,17 +337,8 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 
 Status values: Not started / In progress / Blocked / Done
 
-### Suggested schedule (11 din)
-| Din | Target |
-|---|---|
-| 2 se | Setup, Step 0, Step 1 shuru |
-| 4 Dec | Step 1 deploy aur test, Step 2 |
-| 5 Dec | Step 3 |
-| 6 se 8 Dec | Step 4 (auth sab se mushkil), **done 8 Dec** |
-| 8 Dec | Foundation complete, submission check (**done**) |
-| 9 se 11 Dec | Step 5 se 8 (jitna ho sake) |
-| 12 Dec | Final check, tags, secrets check |
-| 13 Dec | **Submit (11:59 PM se pehle, jaldi karein)** |
+### Kaam ka tareeqa
+Koi fixed schedule nahi. Har session mein ek chhota task, phir tracker aur log update.
 
 ---
 
@@ -364,6 +355,14 @@ Kal sab se pehle kya karna hai:
 ```
 
 ### Log entries
+
+```
+Date: 11 Dec 2026
+Step: Step 5
+Aaj kya hua: 004_3nf.sql chali, tables populate ho gayin.
+Kahan ruki: 3NF migration ke baad.
+Kal sab se pehle: 3 read-only tools (describe_schema, answer_business_question, compare_designs).
+```
 
 ```
 Date: 9 Dec 2026
@@ -407,8 +406,7 @@ Kal sab se pehle: Open in Command Prompt se 4 version commands chalana.
 
 ```
 Main Panaversity ka learn-mcp bootcamp (Build and Sell MCP Apps, CCDV-F Part I)
-apne fork (Nasreen1717/learn-mcp) mein kar rahi hoon. Deadline 13 December 2026,
-11:59 PM PKT. Main free Claude chat use kar rahi hoon (paid plan nahi), Windows,
+apne fork (Nasreen1717/learn-mcp) mein kar rahi hoon. Koi deadline nahi. Main free Claude chat use kar rahi hoon (paid plan nahi), Windows,
 PowerShell.
 
 Mere rules:
@@ -465,7 +463,7 @@ Step ka README:
 - [ ] `NOTES.md` har step mein
 - [ ] Fork mein koi secret ya `.dev.vars` push nahi hui
 - [ ] `SUBMITTING.md` dobara parha
-- [ ] Submission form deadline se pehle bhar diya
+- [ ] Submission form bhara / update kiya (agar khula ho)
 - [ ] Project defence video (milestone steps 4, 8, 10, 15, 18, 21): link `NOTES.md` mein aur form mein (Section 15)
 
 ---
@@ -474,7 +472,7 @@ Step ka README:
 
 ### Form
 - Link: https://forms.gle/u1m8F7UjDJxk3J9M6 (FDE Hackathon ka form bhi yahi hai)
-- Deadline: **Sunday 13 Dec 2026, 11:59 PM PKT**. Deadline tak response edit ho sakta hai, to jitna ho submit karo, phir update karti raho.
+- Meri koi deadline nahi (13 Dec 2026 guzar chuki). Dobara submit se pehle `SUBMITTING.md` ya issues mein check karo ke form abhi khula hai.
 - Pehle sab push karo, phir form bharo. Form mein file upload nahi, sab fork se parha jata hai.
 - Fields: naam aur contact, university, roll number ya student ID; fork URL; last completed step; us step ka live MCP URL (`https://learn-mcp-step-NN.<subdomain>.workers.dev/mcp`); defence video link (optional, sirf milestone steps par).
 - **Pull request kabhi nahi** (band ho jati hai). Sawal ho to issue.
@@ -519,3 +517,43 @@ Cross-tenant leak (ya step 20 se doosri company ka plan ya usage badalna), rotat
 
 ### Secret commit ho jaye to
 Foran **rotate** karo (nayi key ya password). Commit delete karna kaafi nahi, fork public hai. Secrets `wrangler secret put` se, local `.dev.vars` mein. `.gitignore` ki `.dev.vars`, `node_modules/`, `.wrangler/` lines mat hatana.
+
+---
+
+## 16. Naye updates (short)
+
+### Semester plan (15 classes, har class ko ek work unit samjho)
+| Class | Steps | Class | Steps |
+|---|---|---|---|
+| 1 | 00, 01 | 9 | 11, 12 |
+| 2 | 02, 03 | 10 | 13, 14, 15 (defence) |
+| 3 | 04 (defence) | 11 | 16 |
+| 4 | 05 (abhi yahan) | 12 | 17, 18 (defence) |
+| 5 | 06 | 13 | 19, 20 |
+| 6 | 07 | 14 | 21 (capstone, defence) |
+| 7 | 08 (defence) | 15 | 22, 23, 24 |
+| 8 | 09, 10 (defence) | | |
+
+Time kam ho to sirf extra cheezein chhoro (extra quiz, extra mocks). Test, checklist, cross-tenant suite, ChatGPT test, defence aur reflection kabhi nahi.
+
+### Free route
+- Claude Code ki jagah OpenCode ya Codex (free) local clone mein chal sakte hain. Commit aur push phir bhi main karungi.
+- Chhote pieces, har ek ke baad typecheck aur test. AI ke "done" par yaqeen nahi.
+- Free claude.ai mein ek custom connector: naya lagane se pehle purana hatao.
+- Jo free mein na ho sake, uska substitute `NOTES.md` mein likho.
+
+### 2 skills
+- **work-checker:** commit se pehle "check step NN". Files, NOTES.md, secrets, tenant rules aur tests dekhta hai. Ye grade nahi deta.
+- **practice-questions:** "step NN practice questions". Ek ek sawal, pehle mera jawab, phir verdict. Mock timed hota hai.
+
+### Grading (yaad rakhna)
+- Har step 10 mein se, pass 7. Fail step zyada se zyada 2 baar resubmit (naya tag `-v2`, `-v3`).
+- Steps 22 se 24 pass/fail, `work/` folder ke saboot par.
+- Deploy ya secret command step README ke mutabiq (`cf` ya `wrangler`).
+
+## 17. Naye chat mein kya dena hai
+1. Ye file
+2. Current step ki `README.md`
+3. Related code file ya poora error
+
+Session ke end mein sirf Section 9 (Tracker) aur Section 10 (Log) update karo.

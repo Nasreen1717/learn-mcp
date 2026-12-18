@@ -2,7 +2,7 @@
 
 Ye file mera rule book aur progress tracker hai. Har din kaam shuru karne se pehle isay parhna hai, aur kaam khatam karke update karna hai.
 
-Version: 7 (16 Dec: no deadline, semester plan, free route, 2 skills, Step 5 status)
+Version: 10 (18 Dec: Step 5 tracker aur log update)
 
 ---
 
@@ -88,7 +88,7 @@ Codex, OpenCode, direct model APIs aur local models ke options wahan hain. Limit
 - [x] Wrangler: `npx wrangler --version` (pehli baar `y` likhna)
 - [x] VS Code install (code paste aur edit ke liye)
 - [x] Cloudflare account (free)
-- [ ] Neon account (free, **Step 5 se pehle zaroori**)
+- [x] Neon account (free, **Step 5 se pehle zaroori**)
 - [x] ChatGPT account (custom MCP server test ke liye, plan par depend karta hai)
 - [ ] Fork sync: har step se pehle GitHub par "Sync fork, Update branch", phir GitHub Desktop mein Fetch origin aur Pull origin
 
@@ -98,7 +98,7 @@ Codex, OpenCode, direct model APIs aur local models ke options wahan hain. Limit
 
 README ka suggested tareeqa Claude Projects aur Claude Code ka hai. Main free chat use kar rahi hoon, is liye:
 
-1. Naya chat kholo. **Section 11 ka "Resume Prompt"** paste karo.
+1. "learn-mcp" project mein naya chat kholo (ye file project knowledge mein ho). **Section 11 ka "Resume Prompt"** paste karo.
 2. Jo step chal raha hai, uska `README.md` paste karo (Notepad mein kholo, Ctrl+A, Ctrl+C).
 3. Claude se kaho: "Pehle plan batao, phir complete ready-to-paste files do."
 4. Files VS Code mein apne step folder mein paste karo.
@@ -149,7 +149,7 @@ Folder: `step-00-readiness-check`. 7 chhote self-tests. Pass to skip reading, fa
 - [x] **Check 4, HTTP/JSON:** `curl.exe -i https://api.github.com/repos/panaversity/learn-mcp` (Windows mein `curl.exe`). Status code, `content-type`, `default_branch` batao. Repo na ho to 404.
 - [x] **Check 5, SQL:** JOIN + WHERE + GROUP BY query ka result: ek row, `Karachi Foods | 500`.
 - [x] **Check 6, Secrets:** `.gitignore` mein `.dev.vars` dhundo. Local mein `.dev.vars`, production mein `wrangler secret put`. Key galti se push ho jaye to **pehle key rotate karo** (nayi banao, purani revoke).
-- [x] **Check 7, Claude project:** README Claude Projects maangta hai. **Free plan mein ye nahi**, is liye `NOTES.md` mein likhna: "free chat use kar rahi hoon, Projects available nahi". README khud kehta hai ke Projects na hon to Code tab use karo, wo bhi paid hai, is liye ye check us tareeqe se skip.
+- [x] **Check 7, Claude project:** README Claude Projects maangta hai. **Free plan par Projects available hain (maximum 5)**, is liye "learn-mcp" project banao aur ye file project knowledge mein rakho. `step-00-readiness-check/NOTES.md` mein agar "Projects available nahi" likha hai to wo line theek karni hai.
 - [x] `step-00-readiness-check/NOTES.md`: tool versions + 7 checks ki table (Check, Passed?, What I read) + aakhir mein 3 reflection lines. Commit, tag `step-00-done`, push.
 
 ### Milestone 1: Remote MCP server (Steps 1 se 4), Foundation level
@@ -328,7 +328,7 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 | 2 | Done | step-02-done | 6 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
 | 3 | Done | step-03-done | 6 Dec | Resources (note://{id}), prompt summarize_notes, list-changed notification, Claude aur ChatGPT mein test |
 | 4 | Done | step-04-done | 8 Dec | Better Auth + D1, companies, roles, defence video, form submit |
-| 5 | In progress | | 11 Dec | 3NF migration (004_3nf.sql) tak done, tables populated. Baqi: tools, deploy, test |
+| 5 | In progress | | 18 Dec | Seed ho gaya, Claude aur ChatGPT test pass, NOTES.md draft. Baqi: final checks, commit, tag, form |
 | 6 | Not started | | | |
 | 7 | Not started | | | |
 | 8 | Not started | | | |
@@ -355,6 +355,14 @@ Kal sab se pehle kya karna hai:
 ```
 
 ### Log entries
+
+```
+Date: 18 Dec 2026
+Step: Step 5
+Aaj kya hua: step-05 branch mein seed kiya, Claude aur ChatGPT mein top products aa gaye, NOTES.md draft bana.
+Kahan ruki: Final checks se pehle.
+Kal sab se pehle: screenshots aur NOTES.md folder mein check, compare_designs test, npm run typecheck, npm test, fresh Neon branch par migrations, phir commit, tag step-05-done, push, form.
+```
 
 ```
 Date: 11 Dec 2026
@@ -552,8 +560,26 @@ Time kam ho to sirf extra cheezein chhoro (extra quiz, extra mocks). Test, check
 - Deploy ya secret command step README ke mutabiq (`cf` ya `wrangler`).
 
 ## 17. Naye chat mein kya dena hai
-1. Ye file
+1. Ye file (project knowledge mein ho to dobara dene ki zaroorat nahi; session ke baad wahan purani file replace karo)
 2. Current step ki `README.md`
 3. Related code file ya poora error
 
 Session ke end mein sirf Section 9 (Tracker) aur Section 10 (Log) update karo.
+
+---
+
+## 18. Mere copy-paste prompts (yaad rakhne ki zaroorat nahi)
+
+### A) Project Instructions (har naye project mein ek baar paste karna)
+
+```
+Context mein CONSTITUTION.md parho. Progress Tracker aur latest Daily Log dekh kar agla chhota task batao. Pehle plan, phir complete files. File ke rules follow karo. Roman Urdu mein concise jawab do, em dash nahi.
+```
+
+### B) Kaam continue karne ka prompt (naye chat ya doosre account mein)
+
+Saath mein current step ka `README.md`, related code file ya poora error bhi dena.
+
+```
+Daily Log ki latest entry se kaam continue karo. Agla chhota task batao.
+```

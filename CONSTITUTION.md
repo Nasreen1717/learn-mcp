@@ -2,7 +2,7 @@
 
 Ye file mera rule book aur progress tracker hai. Har din kaam shuru karne se pehle isay parhna hai, aur kaam khatam karke update karna hai.
 
-Version: 10 (18 Dec: Step 5 tracker aur log update)
+Version: 11 (18 Dec: Step 5 Done, tag push verify)
 
 ---
 
@@ -159,8 +159,8 @@ Folder: `step-00-readiness-check`. 7 chhote self-tests. Pass to skip reading, fa
 - [x] **Step 4, step-04-auth:** Better Auth + D1, sign-in, companies (tenants), roles **[Defence video zaroori]** (defence video done, form submit)
 
 ### Milestone 2: Multi-tenant business data (Steps 5 se 8)
-- [ ] **Step 5, step-05-relational-databases:** Neon Postgres, sales schema (3NF), read-only tools (details Section 7B) **<- ab yahan**
-- [ ] **Step 6, step-06-neon-production:** Hyperdrive, paginated aur transactional tools, row-level security
+- [x] **Step 5, step-05-relational-databases:** Neon Postgres, sales schema (3NF), read-only tools (details Section 7B)
+- [ ] **Step 6, step-06-neon-production:** Hyperdrive, paginated aur transactional tools, row-level security **<- ab yahan**
 - [ ] **Step 7, step-07-multi-tenancy:** Tenant isolation, har call mein tenant context, cross-tenant tests
 - [ ] **Step 8, step-08-semantic-search-pgvector:** pgvector search, citations ya "nahi pata" (abstain), question set **[Defence video zaroori]**
 
@@ -328,7 +328,7 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 | 2 | Done | step-02-done | 6 Dec | Deployed, Claude aur ChatGPT mein test, form submit |
 | 3 | Done | step-03-done | 6 Dec | Resources (note://{id}), prompt summarize_notes, list-changed notification, Claude aur ChatGPT mein test |
 | 4 | Done | step-04-done | 8 Dec | Better Auth + D1, companies, roles, defence video, form submit |
-| 5 | In progress | | 18 Dec | Seed ho gaya, Claude aur ChatGPT test pass, NOTES.md draft. Baqi: final checks, commit, tag, form |
+| 5 | Done | step-05-done | 18 Dec | Neon 3NF, seed, 3 read-only tools, Claude aur ChatGPT test pass, tag push verify (git ls-remote) |
 | 6 | Not started | | | |
 | 7 | Not started | | | |
 | 8 | Not started | | | |
@@ -355,6 +355,14 @@ Kal sab se pehle kya karna hai:
 ```
 
 ### Log entries
+
+```
+Date: 18 Dec 2026 (sham)
+Step: Step 5, Done
+Aaj kya hua: Step 5 complete. git ls-remote --tags origin step-05-done se tag GitHub par confirm, git push origin step-05-done: Everything up-to-date. Skills (work-checker, practice-questions) Plugins se upload hui aur chal rahi hain. CONSTITUTION.md project knowledge mein.
+Kahan ruki: Kahin nahi.
+Kal sab se pehle: Fork sync (Sync fork, phir Fetch aur Pull origin), naye chat mein Step 6 README paste karna (Section 11 Resume Prompt ke saath). Neon branch step-05 grade hone ke baad delete.
+```
 
 ```
 Date: 18 Dec 2026
@@ -536,8 +544,8 @@ Foran **rotate** karo (nayi key ya password). Commit delete karna kaafi nahi, fo
 | 1 | 00, 01 | 9 | 11, 12 |
 | 2 | 02, 03 | 10 | 13, 14, 15 (defence) |
 | 3 | 04 (defence) | 11 | 16 |
-| 4 | 05 (abhi yahan) | 12 | 17, 18 (defence) |
-| 5 | 06 | 13 | 19, 20 |
+| 4 | 05 (Done) | 12 | 17, 18 (defence) |
+| 5 | 06 (abhi yahan) | 13 | 19, 20 |
 | 6 | 07 | 14 | 21 (capstone, defence) |
 | 7 | 08 (defence) | 15 | 22, 23, 24 |
 | 8 | 09, 10 (defence) | | |

@@ -1,8 +1,9 @@
 import pg from "pg";
 
 const orgId = process.argv[2];
+const envName = process.argv[3] ?? "DATABASE_URL";
 if (!orgId || orgId === "demo") {
-  console.error("Usage: node --env-file=.dev.vars db/seed.mjs <org-id>");
+  console.error("Usage: node --env-file=.dev.vars db/seed.mjs <org-id> [env-var]");
   process.exit(1);
 }
 
@@ -18,7 +19,9 @@ const flatCols =
   "order_id, order_date, customer_name, customer_email, customer_city, " +
   "product_name, category_name, unit_price, quantity";
 
-const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
+const url = process.env[envName];
+if (!url) throw new Error(`${envName} .dev.vars mein nahi mili`);
+const client = new pg.Client({ connectionString: url });
 client.on("error", (e) => console.error("DB error:", e.message));
 await client.connect();
 

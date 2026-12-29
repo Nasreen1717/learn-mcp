@@ -5,3 +5,7 @@ BETTER_AUTH_URL="replace-me"
 DATABASE_URL="replace-me"
 # app_connector role (kam ikhtiyar), Neon dev branch
 CONNECTOR_DATABASE_URL="replace-me"
+# Enterprise tier: alag Neon database/branch, owner role (migrations + seed)
+ENTERPRISE_DATABASE_URL="replace-me"
+# Enterprise tier: app_connector role (Worker + tests)
+ENTERPRISE_CONNECTOR_DATABASE_URL="replace-me"

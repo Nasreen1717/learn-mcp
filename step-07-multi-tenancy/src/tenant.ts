@@ -4,6 +4,10 @@ import type { AuthInfo } from "@modelcontextprotocol/server";
 
 export type TenantTier = "shared" | "enterprise";
 
+// Company ka database route nahi mila (ya uski binding abhi deploy nahi hui).
+// Is ko fail closed rakhte hain: enterprise data kabhi galti se shared DB mein na jaye.
+export class TenantRouteError extends Error {}
+
 export type TenantContext = {
   orgId: string;
   userId: string;

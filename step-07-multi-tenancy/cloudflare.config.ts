@@ -13,6 +13,9 @@ export default defineConfig({
 			HYPERDRIVE: bindings.hyperdrive({
 				id: "7e0a40c4b84c4ba98eac2699ab6ad59c",
 			}),
+			HYPERDRIVE_ENTERPRISE: bindings.hyperdrive({
+				id: "6c124837517f4d948f03878390be584f",
+			}),
 			BETTER_AUTH_SECRET: bindings.secret(),
 			BETTER_AUTH_URL: bindings.secret(),
 		},

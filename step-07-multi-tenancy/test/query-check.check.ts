@@ -17,9 +17,9 @@ function toolsFor(orgId: string) {
   } as unknown as McpServer;
   registerSalesTools(server, {
     orgId,
-    query: (sql, params) => forTenant({ orgId }, (q) => q(sql, params)),
+    query: (sql, params) => forTenant({ orgId, tier: "shared" }, (q) => q(sql, params)),
   });
-  registerOrderTools(server, { orgId });
+  registerOrderTools(server, { orgId, tier: "shared" });
   return tools;
 }
 

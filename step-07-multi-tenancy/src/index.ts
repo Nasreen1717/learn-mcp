@@ -8,7 +8,7 @@ import { routeAuth } from "./routes";
 import { registerCompanyTools } from "./company-tools";
 import { registerSalesTools } from "./sales-tools";
 import { registerOrderTools } from "./order-tools";
-import { forTenant } from "./db";
+import { forTenant, getTenantRoute } from "./db";
 import { getMembership, resolveTenant, tenantFromAuthInfo } from "./tenant";
 
 // Workers mein auth instance har request par naya banta hai. Better Auth andar promises
@@ -34,10 +34,10 @@ function createServer(context?: { authInfo?: AuthInfo }): McpServer {
   // Step 06: inki har query bhi forTenant se, yaani company set hone ke baad chalti hai.
   registerSalesTools(server, {
     orgId,
-    query: (sql, params) => forTenant({ orgId }, (q) => q(sql, params)),
+    query: (sql, params) => forTenant(tenant, (q) => q(sql, params)),
   });
-  // Step 06: orders tools, har query forTenant ke andar.
-  registerOrderTools(server, { orgId });
+  // Step 06: order tools, har query forTenant (tenant router) ke andar.
+  registerOrderTools(server, { orgId, tier: tenant.tier });
 
   return server;
 }
@@ -64,11 +64,20 @@ export default {
         async (req, claims) => {
           // Company verified token ke orgId claim se aati hai. Membership aur role D1 se har
           // request par dobara check hote hain, taake removed member ya demoted admin foran ruk jaye.
-          const resolved = await resolveTenant(claims, {
-            membership: (userId, orgId) => getMembership(env.DB, userId, orgId),
-            // Step 4: ye tenants table se aayega (shared ya enterprise).
-            tier: async () => "shared",
-          });
+          // Tier tenants table se aata hai (shared ya enterprise); router usi hisaab se DB chunta hai.
+          let resolved;
+          try {
+            resolved = await resolveTenant(claims, {
+              membership: (userId, orgId) => getMembership(env.DB, userId, orgId),
+              tier: async (orgId) => (await getTenantRoute(orgId)).tier,
+            });
+          } catch (err) {
+            console.error("resolveTenant failed", (err as { code?: string }).code ?? "unknown");
+            return new Response("Could not check your company right now. Try again in a moment.", {
+              status: 503,
+              headers: { "content-type": "text/plain; charset=utf-8" },
+            });
+          }
           if (!resolved.ok) {
             return new Response(resolved.error, {
               status: resolved.status,

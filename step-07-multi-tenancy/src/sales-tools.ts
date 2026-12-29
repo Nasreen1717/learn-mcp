@@ -2,6 +2,7 @@
 // Har query fixed hai, parameterized hai ($1 = org_id), aur company token se aati hai.
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/server";
+import { TenantRouteError } from "./tenant";
 
 // Aap ka pg wrapper isi shakal ka hona chahiye: query(sql, params) -> { rows }.
 export type Query = (
@@ -227,6 +228,7 @@ export function registerSalesTools(server: McpServer, ctx: { orgId: string; quer
           .join("\n\n");
         return { content: [{ type: "text", text }], structuredContent: { tables } };
       } catch (err) {
+        if (err instanceof TenantRouteError) return fail(err.message);
         console.error("describe_schema failed", (err as { code?: string }).code ?? "unknown");
         return fail("Could not read the schema right now. Try again in a moment.");
       }
@@ -268,6 +270,7 @@ export function registerSalesTools(server: McpServer, ctx: { orgId: string; quer
           structuredContent: { question, rows },
         };
       } catch (err) {
+        if (err instanceof TenantRouteError) return fail(err.message);
         console.error("answer_business_question failed", question, (err as { code?: string }).code ?? "unknown");
         return fail("Could not run that question right now. Try again in a moment.");
       }
@@ -345,6 +348,7 @@ export function registerSalesTools(server: McpServer, ctx: { orgId: string; quer
           structuredContent: { question, flat, normalized, differences, anomalies, note },
         };
       } catch (err) {
+        if (err instanceof TenantRouteError) return fail(err.message);
         console.error("compare_designs failed", question, (err as { code?: string }).code ?? "unknown");
         return fail("Could not run the comparison right now. Try again in a moment.");
       }

@@ -239,7 +239,7 @@ describe("company tools tenant context se company lete hain", () => {
         orgId: COMPANY_A,
         query: async () => ({ rows: [] }),
       });
-      registerOrderTools(server, { orgId: COMPANY_A });
+      registerOrderTools(server, { orgId: COMPANY_A, tier: "shared" });
     });
     const forbidden = ["orgId", "org_id", "companyId", "company_id", "tenantId", "tenant_id", "userId", "user_id"];
 

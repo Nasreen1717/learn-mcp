@@ -2,6 +2,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { forTenant } from "./db";
+import { TenantRouteError, type TenantTier } from "./tenant";
 
 function fail(message: string) {
   return { isError: true, content: [{ type: "text" as const, text: message }] };
@@ -73,7 +74,7 @@ const SUMMARY_SQL = {
   ),
 };
 
-export function registerOrderTools(server: McpServer, ctx: { orgId: string }) {
+export function registerOrderTools(server: McpServer, ctx: { orgId: string; tier: TenantTier }) {
   server.registerTool(
     "list_orders",
     {
@@ -139,6 +140,7 @@ export function registerOrderTools(server: McpServer, ctx: { orgId: string }) {
         const text = nextCursor ? `${list}\nnextCursor: ${nextCursor}` : list;
         return { content: [{ type: "text", text }], structuredContent: { orders, nextCursor } };
       } catch (err) {
+        if (err instanceof TenantRouteError) return fail(err.message);
         console.error("list_orders failed", (err as { code?: string }).code ?? "unknown");
         return fail("Could not list orders right now. Try again in a moment.");
       }
@@ -187,6 +189,7 @@ export function registerOrderTools(server: McpServer, ctx: { orgId: string }) {
         const text = truncated ? `${body}\n(More rows exist. Raise limit or narrow the dates.)` : body;
         return { content: [{ type: "text", text }], structuredContent: { groupBy, rows, truncated } };
       } catch (err) {
+        if (err instanceof TenantRouteError) return fail(err.message);
         console.error("get_sales_summary failed", (err as { code?: string }).code ?? "unknown");
         return fail("Could not build the summary right now. Try again in a moment.");
       }
@@ -299,6 +302,7 @@ export function registerOrderTools(server: McpServer, ctx: { orgId: string }) {
           o.items.map((l) => `${l.product} x ${l.quantity} @ ${l.unitPrice}`).join("\n");
         return { content: [{ type: "text", text }], structuredContent: o };
       } catch (err) {
+        if (err instanceof TenantRouteError) return fail(err.message);
         console.error("create_order failed", (err as { code?: string }).code ?? "unknown");
         return fail("Could not confirm the order. Check list_orders before trying again.");
       }

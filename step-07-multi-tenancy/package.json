@@ -8,7 +8,8 @@
     "deploy": "cf deploy",
     "typecheck": "cf workers types && tsc",
     "test": "vitest run",
-    "migrate": "node --env-file=.dev.vars db/migrate.mjs"
+    "migrate": "node --env-file=.dev.vars db/migrate.mjs",
+    "migrate:all": "node --env-file=.dev.vars db/migrate.mjs --all"
   },
   "dependencies": {
     "@better-auth/cimd": "^1.7.29",

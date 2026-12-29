@@ -10,7 +10,7 @@ const OWNER = "demo"; // jis ka data hai
 const INTRUDER = "matrix-intruder"; // jis ko kuch nahi dikhna chahiye
 
 const PUBLIC_TABLES = ["customers", "categories", "products", "orders", "order_items"];
-const TABLES = [...PUBLIC_TABLES, "staging.flat_sales"];
+const TABLES = [...PUBLIC_TABLES, "staging.flat_sales", "tenants"];
 
 class Rollback extends Error {}
 
@@ -18,7 +18,7 @@ class Rollback extends Error {}
 async function probe(orgId: string, sql: string, params: unknown[] = []) {
   let count = 0;
   try {
-    await forTenant({ orgId }, async (q) => {
+    await forTenant({ orgId, tier: "shared" }, async (q) => {
       count = (await q(sql, params)).rows.length;
       throw new Rollback();
     });
@@ -38,9 +38,9 @@ function toolsFor(orgId: string) {
   } as unknown as McpServer;
   registerSalesTools(server, {
     orgId,
-    query: (sql, params) => forTenant({ orgId }, (q) => q(sql, params)),
+    query: (sql, params) => forTenant({ orgId, tier: "shared" }, (q) => q(sql, params)),
   });
-  registerOrderTools(server, { orgId });
+  registerOrderTools(server, { orgId, tier: "shared" });
   return tools;
 }
 

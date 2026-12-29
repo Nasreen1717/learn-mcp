@@ -16,7 +16,7 @@ function toolsFor(orgId: string) {
     },
   };
   // Har query apni transaction mein, company set karke (RLS ke liye zaroori).
-  const query: Query = (sql, params) => forTenant({ orgId }, (q) => q(sql, params));
+  const query: Query = (sql, params) => forTenant({ orgId, tier: "shared" }, (q) => q(sql, params));
   registerSalesTools(fake as unknown as McpServer, { orgId, query });
   return tools;
 }

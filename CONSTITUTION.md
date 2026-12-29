@@ -2,7 +2,7 @@
 
 Ye file mera rule book aur progress tracker hai. Har din kaam shuru karne se pehle isay parhna hai, aur kaam khatam karke update karna hai.
 
-Version: 12 (26 Dec: Step 6 Done, tag push verify, form update)
+Version: 13 (29 Dec: Step 7 in progress, instructions 1 to 3)
 
 ---
 
@@ -330,7 +330,7 @@ Rule: agar main apna submit kiya hua code explain nahi kar sakti, to maine seekh
 | 4 | Done | step-04-done | 8 Dec | Better Auth + D1, companies, roles, defence video, form submit |
 | 5 | Done | step-05-done | 18 Dec | Neon 3NF, seed, 3 read-only tools, Claude aur ChatGPT test pass, tag push verify (git ls-remote) |
 | 6 | Done | step-06-done | 26 Dec | Hyperdrive, RLS + FORCE, paging, summary, create_order, Claude aur ChatGPT test, tag push verify, form update |
-| 7 | Not started | | | |
+| 7 | In progress | | | Instruction 1 copy + Hyperdrive done; 2 TENANCY.md done; 3 tenant module + picker code written, typecheck aur 41 tests pass |
 | 8 | Not started | | | |
 | 9 | Not started | | | |
 | 10 | Not started | | | |
@@ -355,6 +355,14 @@ Kal sab se pehle kya karna hai:
 ```
 
 ### Log entries
+
+```
+Date: 29 Dec 2026 (session 28 Dec raat)
+Step: Step 7, In progress
+Aaj kya hua: Step 6 code copy karke learn-mcp-step-07, nayi D1 aur Neon branch, apni Hyperdrive config, typecheck aur 24 purane tests pass. TENANCY.md likha. Instruction 3 ka code likha (tenant module, company tools, token orgId claim, /choose-company picker, 17 unit tests pass, typecheck pass). Kaam save hai, commit abhi nahi kiya.
+Kahan ruki: Instruction 3 ka code mukammal, typecheck pass, poora npm test pass (3 files, 41 tests). Commit abhi nahi kiya.
+Kal sab se pehle: instruction 3 ka code learner ko samjha kar GitHub Desktop se review/commit karwana, phir instruction 4 (tenants table, tenant router, dedicated database) shuru karna.
+```
 
 ```
 Date: 26 Dec 2026

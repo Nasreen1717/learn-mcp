@@ -1,0 +1,7 @@
+# Is file ko .dev.vars naam se copy karo aur asli values sirf wahan likho
+BETTER_AUTH_SECRET="replace-me"
+BETTER_AUTH_URL="replace-me"
+# Owner role (migrations), Neon dev branch
+DATABASE_URL="replace-me"
+# app_connector role (kam ikhtiyar), Neon dev branch
+CONNECTOR_DATABASE_URL="replace-me"

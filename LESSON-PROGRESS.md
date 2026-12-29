@@ -1,0 +1,11 @@
+# Lesson progress
+
+- Step: 07 — Multi-Tenant MCP Servers and Databases (class 6 of 15)
+- Done: Steps 00–06 tagged `step-NN-done`.
+- Instruction 1 done: step 6 code copied into `step-07-multi-tenancy/` as `learn-mcp-step-07`, new D1 auth DB, new Neon branch with migrations up to date, own Hyperdrive config `learn-mcp-step-07` (ID `7e0a40c4b84c4ba98eac2699ab6ad59c`, caching off) bound in `cloudflare.config.ts`. `npm run typecheck` passes and `npm test` passes (24 tests). Helper files and `hyperdrive.json` deleted. `compatibilityDate` stays `2026-12-15` because the installed workerd rejects 2026-12-28.
+- Instruction 2 done: `TENANCY.md` written (three isolation models compared, decision: shared schema + RLS for most, dedicated Neon database for enterprise; every place touching company data and how each gets tenant context; invitation and one-company-per-token limits). Cross-tenant test results section is a placeholder until instruction 7.
+- Instruction 3 code written (verification pending at stop): `src/tenant.ts` (`resolveTenant`, `getMembership`, `tenantKey`, `tenantObjectName`, `tenantEnvelope`, `tenantFromAuthInfo`), `src/company-tools.ts` (`whoami`, `list_company_members` with fresh role check), `src/auth.ts` (company picker via `postLogin`, token `orgId` claim via `customAccessTokenClaims`), `src/pages.ts` + `src/routes.ts` (`/choose-company` page), `src/index.ts` (resolves tenant per request; removed old first-membership fallback), `test/tenant.test.ts` (17 tests, all passed). `npm run typecheck` passed and full `npm test` passed (3 files, 41 tests).
+- Files are saved on disk, uncommitted and untracked (learner commits in GitHub Desktop).
+- Next: explain instruction 3 pieces to learner in Roman Urdu and let her review/commit in GitHub Desktop, then start instruction 4 (tenants table + tenant router + dedicated enterprise Neon DB + migrations script).
+- Left after that: instruction 4 tenants table + tenant router + dedicated enterprise database and migrations script; 5 company tools settings/KV cache/invites/removal; 6 optional SSO; 7 `test/tenancy/` cross-tenant suite and TENANCY.md results; 8 deploy and Claude/ChatGPT two-user tests; then NOTES.md, screenshots, tag `step-07-done`, push, form update.
+- Ideas to check again: why the company comes only from the verified token; what a tenant envelope must carry.

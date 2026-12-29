@@ -6,6 +6,7 @@ import { env } from "cloudflare:workers";
 import { createAuth } from "./auth";
 import { routeAuth } from "./routes";
 import { registerCompanyTools } from "./company-tools";
+import { registerSettingsTools } from "./settings";
 import { registerSalesTools } from "./sales-tools";
 import { registerOrderTools } from "./order-tools";
 import { forTenant, getTenantRoute } from "./db";
@@ -29,6 +30,8 @@ function createServer(context?: { authInfo?: AuthInfo }): McpServer {
 
   // ---------- Tools ----------
   registerCompanyTools(server, { tenant, db: env.DB });
+  // Step 07: company settings, Neon (RLS) + Workers KV cache.
+  registerSettingsTools(server, { tenant, kv: env.COMPANY_SETTINGS });
 
   // Step 05: sales data par teen read-only tools (Neon). orgId token se aati hai, input se kabhi nahi.
   // Step 06: inki har query bhi forTenant se, yaani company set hone ke baad chalti hai.

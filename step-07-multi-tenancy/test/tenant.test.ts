@@ -5,6 +5,7 @@ import { z } from "zod";
 import { registerCompanyTools } from "../src/company-tools";
 import { registerSalesTools } from "../src/sales-tools";
 import { registerOrderTools } from "../src/order-tools";
+import { registerSettingsTools } from "../src/settings";
 import {
   getMembership,
   resolveTenant,
@@ -231,10 +232,49 @@ describe("company tools tenant context se company lete hain", () => {
     });
   });
 
+  it("list_my_companies sirf apni memberships dikhata hai aur current connection mark karta hai", async () => {
+    const binds: unknown[][] = [];
+    const db = {
+      prepare: (sql: string) => {
+        expect(sql).toContain("FROM member");
+        expect(sql).toContain("JOIN organization");
+        return {
+          bind: (...args: unknown[]) => {
+            binds.push(args);
+            return {
+              all: async () => ({
+                results: [
+                  { orgId: COMPANY_A, name: "Alpha", role: "admin" },
+                  { orgId: COMPANY_B, name: "Beta", role: "member" },
+                ],
+              }),
+            };
+          },
+        };
+      },
+    } as unknown as D1Database;
+    const memberTenant: TenantContext = { ...admin, role: "member" };
+    const tools = captureTools((server) =>
+      registerCompanyTools(server, { tenant: memberTenant, db }),
+    );
+    const res = await tools.list_my_companies!.handler({ orgId: COMPANY_B });
+    expect(res.isError).toBeFalsy();
+    expect(binds).toEqual([[USER]]);
+    expect(res.structuredContent).toEqual({
+      companies: [
+        { orgId: COMPANY_A, name: "Alpha", role: "admin", current: true },
+        { orgId: COMPANY_B, name: "Beta", role: "member", current: false },
+      ],
+    });
+    expect(res.content[0].text).toContain("reconnect");
+    expect(res.content[0].text).toContain("current connection");
+  });
+
   it("koi bhi tool input mein org ya user id nahi maangta", () => {
     const db = {} as D1Database;
     const tools = captureTools((server) => {
       registerCompanyTools(server, { tenant: admin, db });
+      registerSettingsTools(server, { tenant: admin, kv: {} as KVNamespace });
       registerSalesTools(server, {
         orgId: COMPANY_A,
         query: async () => ({ rows: [] }),

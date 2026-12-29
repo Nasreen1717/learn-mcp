@@ -66,6 +66,14 @@ try {
   );
   console.log("flat_sales", flat.rowCount);
 
+  // Nayi company ki default settings (agar pehle se na hon).
+  await client.query(
+    `INSERT INTO company_settings (org_id, currency, fiscal_year_start_month, sales_threshold)
+     VALUES ($1, 'USD', 1, 0)
+     ON CONFLICT (org_id) DO NOTHING`,
+    [orgId],
+  );
+
   await client.query("COMMIT");
 } catch (e) {
   await client.query("ROLLBACK");

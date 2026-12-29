@@ -3,7 +3,8 @@ import { z } from "zod";
 import { requireAdmin } from "./roles";
 import type { TenantContext } from "./tenant";
 
-// whoami aur list_company_members. Company hamesha tenant context se aati hai, tool input se kabhi nahi.
+// whoami, list_my_companies aur list_company_members. Company hamesha tenant context se aati hai,
+// tool input se kabhi nahi.
 export function registerCompanyTools(
   server: McpServer,
   ctx: { tenant: TenantContext; db: D1Database },
@@ -43,6 +44,54 @@ export function registerCompanyTools(
   );
 
   server.registerTool(
+    "list_my_companies",
+    {
+      title: "List my companies",
+      description:
+        "List every company the signed-in user belongs to, with their role and which one this " +
+        "connection is using. To work in another company the user reconnects in their AI app and " +
+        "picks it; no tool can switch the company of an existing connection.",
+      inputSchema: z.object({}),
+      outputSchema: z.object({
+        companies: z.array(
+          z.object({
+            orgId: z.string(),
+            name: z.string(),
+            role: z.string(),
+            current: z.boolean(),
+          }),
+        ),
+      }),
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    async () => {
+      // Sirf token wale user ki memberships, D1 se. Koi company input se nahi aati.
+      const { results } = await db
+        .prepare(
+          `SELECT o.id AS orgId, o.name AS name, m.role AS role
+           FROM member m JOIN organization o ON o.id = m.organizationId
+           WHERE m.userId = ?
+           ORDER BY o.name, o.id`,
+        )
+        .bind(tenant.userId)
+        .all<{ orgId: string; name: string; role: string }>();
+      const companies = (results ?? []).map((c) => ({
+        ...c,
+        current: c.orgId === tenant.orgId,
+      }));
+      const list = companies.length === 0
+        ? "You are not a member of any company."
+        : companies
+            .map((c) => `${c.name} (${c.orgId}) [${c.role}]${c.current ? " <- current connection" : ""}`)
+            .join("\n");
+      const text =
+        `${list}\nTo work in another company, reconnect in your AI app and choose it. ` +
+        "Tools cannot switch this connection's company.";
+      return { content: [{ type: "text", text }], structuredContent: { companies } };
+    },
+  );
+
+  server.registerTool(
     "list_company_members",
     {
       title: "List company members",
@@ -59,7 +108,7 @@ export function registerCompanyTools(
     },
     async () => {
       // Role har call par tenant context se (jo har request par D1 se aaya). Tool list se chhupana kaafi nahi.
-      const denied = requireAdmin(tenant.role);
+      const denied = requireAdmin(tenant.role, "list members");
       if (denied) return denied;
       // Company hamesha token se aayi orgId hai, tool argument se kabhi nahi.
       const { results } = await db

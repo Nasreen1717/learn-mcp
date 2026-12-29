@@ -10,7 +10,7 @@ const OWNER = "demo"; // jis ka data hai
 const INTRUDER = "matrix-intruder"; // jis ko kuch nahi dikhna chahiye
 
 const PUBLIC_TABLES = ["customers", "categories", "products", "orders", "order_items"];
-const TABLES = [...PUBLIC_TABLES, "staging.flat_sales", "tenants"];
+const TABLES = [...PUBLIC_TABLES, "staging.flat_sales", "tenants", "company_settings"];
 
 class Rollback extends Error {}
 

@@ -5,14 +5,15 @@ export function isAdmin(role: string): boolean {
   }
   
   // Admin-only tools yahan se guzarte hain. Admin ho to null, warna 403-style error.
-  export function requireAdmin(role: string) {
+  // "action" se error message us tool ke mutabiq hota hai, jaise "list members".
+  export function requireAdmin(role: string, action = "manage this company") {
     if (isAdmin(role)) return null;
     return {
       isError: true,
       content: [
         {
           type: "text" as const,
-          text: "403 Forbidden: only company admins can list members. Ask an admin of your company.",
+          text: `403 Forbidden: only company admins can ${action}. Ask an admin of your company.`,
         },
       ],
     };

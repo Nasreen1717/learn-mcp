@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { McpServer } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { registerCompanyTools } from "../src/company-tools";
+import { registerMemberTools } from "../src/members";
 import { registerSalesTools } from "../src/sales-tools";
 import { registerOrderTools } from "../src/order-tools";
 import { registerSettingsTools } from "../src/settings";
@@ -275,6 +276,13 @@ describe("company tools tenant context se company lete hain", () => {
     const tools = captureTools((server) => {
       registerCompanyTools(server, { tenant: admin, db });
       registerSettingsTools(server, { tenant: admin, kv: {} as KVNamespace });
+      registerMemberTools(server, {
+        tenant: admin,
+        baseUrl: "https://example.test",
+        getAdapter: async () => {
+          throw new Error("not called");
+        },
+      });
       registerSalesTools(server, {
         orgId: COMPANY_A,
         query: async () => ({ rows: [] }),
@@ -296,7 +304,7 @@ describe("company tools tenant context se company lete hain", () => {
       return out;
     }
 
-    expect(Object.keys(tools).length).toBeGreaterThanOrEqual(8);
+    expect(Object.keys(tools).length).toBeGreaterThanOrEqual(13);
     for (const [name, tool] of Object.entries(tools)) {
       const json = z.toJSONSchema(tool.config.inputSchema) as unknown;
       const inputKeys = keys(json);

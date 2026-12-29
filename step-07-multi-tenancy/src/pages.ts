@@ -31,6 +31,11 @@ export function signInPage(): string {
 <p id="msg"></p>
 <script>
 var q = location.search.slice(1);
+// Invitation links can send a signed-in user back with #next=<local path>.
+// Only local paths are allowed, so this can never redirect to another site.
+var hashParams = new URLSearchParams(location.hash.slice(1));
+var next = hashParams.get("next");
+if (!next || next.charAt(0) !== "/" || next.charAt(1) === "/" || next.charAt(1) === "\\\\") next = null;
 var mode = "in";
 function el(id) { return document.getElementById(id); }
 function setMode(m) {
@@ -68,6 +73,7 @@ el("f").addEventListener("submit", async function (e) {
   var res = await post("/sign-in/email", body);
   if (!res.ok) { el("msg").textContent = (res.data && res.data.message) || "Sign in failed"; return; }
   if (res.data && res.data.url) { location.href = res.data.url; }
+  else if (next) { location.href = next; }
   else { el("msg").textContent = "Signed in. You can go back to your app."; }
 });
 </script>
@@ -183,6 +189,73 @@ async function load() {
     box.appendChild(btn);
   });
 }
+load();
+</script>
+</body></html>`;
+}
+
+export function acceptInvitationPage(): string {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accept invitation</title><style>${STYLE}</style></head>
+<body>
+<h1>Accept invitation</h1>
+<p>This server sends no email. You can accept only while signed in with the verified email address this invitation was sent to.</p>
+<dl id="details" hidden>
+  <dt>Company</dt><dd id="org"></dd>
+  <dt>Invited email</dt><dd id="email"></dd>
+  <dt>Role</dt><dd id="role"></dd>
+  <dt>Expires</dt><dd id="expires"></dd>
+</dl>
+<button id="accept" type="button" hidden>Accept invitation</button>
+<p id="needSignIn" hidden><a id="signin" href="/sign-in">Sign in</a> to continue.</p>
+<p id="msg"></p>
+<script>
+var id = new URLSearchParams(location.search).get("id") || "";
+function el(id) { return document.getElementById(id); }
+function showSignIn() {
+  el("signin").href = "/sign-in#next=" + encodeURIComponent(location.pathname + location.search);
+  el("needSignIn").hidden = false;
+}
+async function load() {
+  if (!id) { el("msg").textContent = "This link has no invitation id."; return; }
+  var r = await fetch("/api/invitation?id=" + encodeURIComponent(id));
+  var data = null;
+  try { data = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    el("msg").textContent = (data && data.error) || "Could not load this invitation.";
+    if (data && data.signIn) showSignIn();
+    return;
+  }
+  var inv = data.invitation;
+  el("org").textContent = inv.organizationName;
+  el("email").textContent = inv.email;
+  el("role").textContent = inv.role;
+  el("expires").textContent = inv.expiresAt;
+  el("details").hidden = false;
+  el("accept").hidden = false;
+}
+el("accept").addEventListener("click", async function () {
+  el("msg").textContent = "";
+  el("accept").disabled = true;
+  var r = await fetch("/api/invitation/accept", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id: id })
+  });
+  var data = null;
+  try { data = await r.json(); } catch (e) {}
+  if (r.ok && data && data.ok) {
+    el("details").hidden = true;
+    el("accept").hidden = true;
+    el("msg").textContent = "You joined " + data.organizationName + ". Close this page, then reconnect in your AI app and choose this company.";
+    return;
+  }
+  el("msg").textContent = (data && data.error) || "Could not accept this invitation.";
+  if (data && data.signIn) showSignIn();
+  el("accept").disabled = false;
+});
 load();
 </script>
 </body></html>`;

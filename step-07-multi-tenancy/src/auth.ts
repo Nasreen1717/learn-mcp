@@ -65,7 +65,9 @@ export function createAuth(
     },
     plugins: [
       jwt({ disableSettingJwtHeader: true }),
-      organization(), // companies, members, roles
+      // Companies, members, roles. Invitations only count when the signed-in user's
+      // verified email matches the invitation email (the server sends no email).
+      organization({ requireEmailVerificationOnInvitation: true }),
       mcp({
         loginPage: "/sign-in",
         consentPage: "/consent",

@@ -6,6 +6,7 @@ import { env } from "cloudflare:workers";
 import { createAuth } from "./auth";
 import { routeAuth } from "./routes";
 import { registerCompanyTools } from "./company-tools";
+import { orgAdapterFor, registerMemberTools } from "./members";
 import { registerSettingsTools } from "./settings";
 import { registerSalesTools } from "./sales-tools";
 import { registerOrderTools } from "./order-tools";
@@ -32,6 +33,13 @@ function createServer(context?: { authInfo?: AuthInfo }): McpServer {
   registerCompanyTools(server, { tenant, db: env.DB });
   // Step 07: company settings, Neon (RLS) + Workers KV cache.
   registerSettingsTools(server, { tenant, kv: env.COMPANY_SETTINGS });
+  // Step 07: admin-only invite_member and remove_member through Better Auth's
+  // organization adapter. The adapter is created only when a member tool runs.
+  registerMemberTools(server, {
+    tenant,
+    baseUrl: env.BETTER_AUTH_URL,
+    getAdapter: () => orgAdapterFor(getAuth()),
+  });
 
   // Step 05: sales data par teen read-only tools (Neon). orgId token se aati hai, input se kabhi nahi.
   // Step 06: inki har query bhi forTenant se, yaani company set hone ke baad chalti hai.

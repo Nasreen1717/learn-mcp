@@ -4,11 +4,13 @@
 
 const STYLE = `
 body{font-family:system-ui,sans-serif;max-width:380px;margin:60px auto;padding:0 16px}
-h1{font-size:22px}label{display:block;margin-top:12px;font-size:14px}
+h1{font-size:22px}h2{font-size:16px;margin-top:28px}label{display:block;margin-top:12px;font-size:14px}
 input{width:100%;padding:8px;margin-top:4px;box-sizing:border-box}
 button{margin-top:16px;padding:10px 14px;cursor:pointer}
 .link{background:none;border:none;color:#0645ad;text-decoration:underline;padding:0}
 #msg{color:#b00020;margin-top:12px;font-size:14px}
+#status{color:#116600;margin-top:12px;font-size:14px}
+.note{color:#555;font-size:14px}
 dt{font-weight:600;margin-top:10px}dd{margin:2px 0 0 0;word-break:break-all}
 `;
 
@@ -28,9 +30,17 @@ export function signInPage(): string {
   <button id="btn" type="submit">Sign in</button>
   <button id="toggle" class="link" type="button">Create an account</button>
 </form>
+<h2>Company single sign-on</h2>
+<p class="note">If your company uses its own identity provider, sign in with your work email.</p>
+<label>Work email <input id="ssoEmail" type="email" autocomplete="email"></label>
+<button id="ssoBtn" type="button">Continue with company SSO</button>
 <p id="msg"></p>
+<p id="status"></p>
 <script>
-var q = location.search.slice(1);
+var params = new URLSearchParams(location.search);
+// Only forward a signed OAuth query (it carries sig and exp), not unrelated
+// query parameters such as an error callback's error_description.
+var q = params.get("sig") && params.get("exp") ? location.search.slice(1) : "";
 // Invitation links can send a signed-in user back with #next=<local path>.
 // Only local paths are allowed, so this can never redirect to another site.
 var hashParams = new URLSearchParams(location.hash.slice(1));
@@ -56,12 +66,23 @@ async function post(path, body) {
   });
   var data = null;
   try { data = await r.json(); } catch (e) {}
-  return { ok: r.ok, data: data };
+  return { ok: r.ok, status: r.status, data: data };
+}
+
+var errorCode = params.get("error");
+if (errorCode) {
+  var errorText = params.get("error_description");
+  el("msg").textContent = errorCode === "access_denied"
+    ? "Company sign-in was cancelled."
+    : "Company sign-in failed" + (errorText ? ": " + errorText.slice(0, 200) : ".");
+} else if (params.get("done")) {
+  el("status").textContent = "Signed in. You can go back to your app.";
 }
 
 el("f").addEventListener("submit", async function (e) {
   e.preventDefault();
   el("msg").textContent = "";
+  el("status").textContent = "";
   var email = el("email").value;
   var password = el("password").value;
   if (mode === "up") {
@@ -74,7 +95,36 @@ el("f").addEventListener("submit", async function (e) {
   if (!res.ok) { el("msg").textContent = (res.data && res.data.message) || "Sign in failed"; return; }
   if (res.data && res.data.url) { location.href = res.data.url; }
   else if (next) { location.href = next; }
-  else { el("msg").textContent = "Signed in. You can go back to your app."; }
+  else { el("status").textContent = "Signed in. You can go back to your app."; }
+});
+
+el("ssoBtn").addEventListener("click", async function () {
+  el("msg").textContent = "";
+  el("status").textContent = "";
+  var email = el("ssoEmail").value.trim();
+  if (!email) { el("msg").textContent = "Enter your work email."; return; }
+  var base = location.origin;
+  var body = {
+    email: email,
+    callbackURL: next ? base + next : base + "/sign-in?done=1",
+    errorCallbackURL: base + "/sign-in"
+  };
+  if (q) body.oauth_query = q;
+  el("ssoBtn").disabled = true;
+  var res = await post("/sign-in/sso", body);
+  el("ssoBtn").disabled = false;
+  if (!res.ok) {
+    var message = res.status === 404
+      ? "No company sign-in is set up for this email domain."
+      : (res.data && res.data.message) || "Could not start company sign-in.";
+    el("msg").textContent = message;
+    return;
+  }
+  if (res.data && res.data.url) { location.href = res.data.url; return; }
+  el("msg").textContent = "Could not start company sign-in.";
+});
+el("ssoEmail").addEventListener("keydown", function (e) {
+  if (e.key === "Enter") { e.preventDefault(); el("ssoBtn").click(); }
 });
 </script>
 </body></html>`;

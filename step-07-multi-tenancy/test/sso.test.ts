@@ -11,6 +11,7 @@ import {
   type SsoRegisterResult,
   type SsoSession,
 } from "../src/sso-routes";
+import { signInPage } from "../src/pages";
 
 const COMPANY_A = "org-a";
 const COMPANY_B = "org-b";
@@ -269,5 +270,31 @@ describe("handleSsoRegister route", () => {
     const res = await handleSsoRegister(post(JSON.stringify(validBody)), fake.auth as never);
     expect(res.status).toBe(401);
     expect(fake.calls).toEqual([]);
+  });
+});
+
+describe("signInPage company SSO option", () => {
+  it("work email form aur Better Auth sign-in/sso endpoint rakhta hai", () => {
+    const html = signInPage();
+    expect(html).toContain('id="ssoEmail"');
+    expect(html).toContain('id="ssoBtn"');
+    expect(html).toContain('"/sign-in/sso"');
+    expect(html).toContain("callbackURL");
+    expect(html).toContain("errorCallbackURL");
+    expect(html).toContain("oauth_query");
+  });
+
+  it("sirf signed query (sig aur exp) ko oauth_query banata hai", () => {
+    const html = signInPage();
+    expect(html).toContain('params.get("sig") && params.get("exp")');
+    expect(html).toContain("errorCallbackURL: base + \"/sign-in\"");
+    expect(html).toContain("/sign-in?done=1");
+  });
+
+  it("callback aur error text textContent se dikhata hai", () => {
+    const html = signInPage();
+    expect(html).not.toContain("innerHTML");
+    expect(html).toContain("Company sign-in was cancelled.");
+    expect(html).toContain("No company sign-in is set up for this email domain.");
   });
 });

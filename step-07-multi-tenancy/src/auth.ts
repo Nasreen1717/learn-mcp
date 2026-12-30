@@ -3,6 +3,7 @@ import type { BetterAuthOptions } from "better-auth";
 import { jwt, organization } from "better-auth/plugins";
 import { mcp } from "@better-auth/mcp";
 import { cimd } from "@better-auth/cimd";
+import { sso } from "@better-auth/sso";
 
 // Claude/ChatGPT apna "client ID" ek URL par document ki shakal mein rakhte hain (CIMD).
 // Ye fetcher wo document laata hai. Redirect kabhi follow nahi karta, 304 guzarta hai.
@@ -68,6 +69,9 @@ export function createAuth(
       // Companies, members, roles. Invitations only count when the signed-in user's
       // verified email matches the invitation email (the server sends no email).
       organization({ requireEmailVerificationOnInvitation: true }),
+      // Step 07: per-company SSO. A company admin links its OIDC provider to
+      // the active company; staff who sign in through it become members.
+      sso({ organizationProvisioning: { defaultRole: "member" } }),
       mcp({
         loginPage: "/sign-in",
         consentPage: "/consent",

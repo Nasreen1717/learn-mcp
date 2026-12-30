@@ -194,6 +194,178 @@ load();
 </body></html>`;
 }
 
+export function ssoSetupPage(): string {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company single sign-on</title><style>${STYLE}
+.org{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 12px;cursor:pointer}
+.org small{display:block;color:#555}
+.org.active{outline:2px solid #0645ad}
+.note{color:#555;font-size:14px}
+</style></head>
+<body>
+<h1>Company single sign-on</h1>
+<p>Link one company's OIDC identity provider so its staff sign in with their company accounts. This page registers the provider for the company selected below; the company comes from your signed-in session.</p>
+<section id="signin" hidden>
+  <p>Sign in as a company owner or admin first.</p>
+  <p><a id="signinLink" href="/sign-in">Sign in</a></p>
+</section>
+<section id="setup" hidden>
+  <p id="who"></p>
+  <h2>Company</h2>
+  <p id="active"></p>
+  <p class="note">If you belong to more than one company, choose the company this provider belongs to.</p>
+  <div id="orgs"></div>
+  <p id="orgMsg"></p>
+  <form id="f" autocomplete="off">
+    <label>Provider ID <input id="providerId" required maxlength="64" placeholder="acme-okta" autocapitalize="none" spellcheck="false"></label>
+    <label>Issuer URL <input id="issuer" type="url" required maxlength="2048" placeholder="https://idp.example.com/oauth2/default" autocapitalize="none" spellcheck="false"></label>
+    <label>Email domain <input id="domain" required maxlength="253" placeholder="example.com" autocapitalize="none" spellcheck="false"></label>
+    <label>Client ID <input id="clientId" required maxlength="512" autocapitalize="none" spellcheck="false"></label>
+    <label>Client secret <input id="clientSecret" type="password" required maxlength="2048" autocomplete="new-password"></label>
+    <p class="note">The client secret is sent only to this server and passed to Better Auth. It is never shown here again.</p>
+    <button id="btn" type="submit">Register provider</button>
+  </form>
+  <p id="msg"></p>
+  <section id="done" hidden>
+    <h2>Provider registered</h2>
+    <p id="doneMsg"></p>
+    <dl>
+      <dt>Provider ID</dt><dd id="doneProvider"></dd>
+      <dt>Callback URL to add at your identity provider</dt><dd id="redirect"></dd>
+    </dl>
+    <p class="note">In the identity provider, allow this callback URL and grant the openid, email and profile scopes. Staff with this email domain can then sign in through the company SSO option.</p>
+    <button id="again" type="button">Register another provider</button>
+  </section>
+</section>
+<script>
+var orgs = [];
+var activeOrgId = null;
+function el(id) { return document.getElementById(id); }
+async function api(path, body) {
+  var r = await fetch("/api/auth" + path, {
+    method: body ? "POST" : "GET",
+    headers: body ? { "content-type": "application/json" } : {},
+    body: body ? JSON.stringify(body) : undefined
+  });
+  var data = null;
+  try { data = await r.json(); } catch (e) {}
+  return { ok: r.ok, data: data };
+}
+function showSignIn() {
+  el("setup").hidden = true;
+  el("signin").hidden = false;
+  el("signinLink").href = "/sign-in#next=" + encodeURIComponent("/sso-setup");
+}
+function renderOrgs() {
+  var box = el("orgs");
+  box.textContent = "";
+  el("orgMsg").textContent = "";
+  var current = null;
+  orgs.forEach(function (org) {
+    if (org.id === activeOrgId) current = org;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "org" + (org.id === activeOrgId ? " active" : "");
+    btn.textContent = org.name;
+    var small = document.createElement("small");
+    small.textContent = org.id;
+    btn.appendChild(small);
+    btn.addEventListener("click", function () { chooseOrg(org.id); });
+    box.appendChild(btn);
+  });
+  if (orgs.length === 0) {
+    el("orgMsg").textContent = "You are not a member of any company yet.";
+    el("active").textContent = "No company selected.";
+    el("btn").disabled = true;
+    return;
+  }
+  if (current) {
+    el("active").textContent = "Active company: " + current.name + " (" + current.id + ")";
+    el("btn").disabled = false;
+  } else if (activeOrgId) {
+    el("active").textContent = "The active company is no longer in your company list. Choose another company.";
+    el("btn").disabled = true;
+  } else {
+    el("active").textContent = "No company selected. Choose a company first.";
+    el("btn").disabled = true;
+  }
+}
+async function chooseOrg(orgId) {
+  el("msg").textContent = "";
+  el("done").hidden = true;
+  el("f").hidden = false;
+  var set = await api("/organization/set-active", { organizationId: orgId });
+  if (!set.ok) {
+    el("msg").textContent = (set.data && set.data.message) || "Could not select company";
+    return;
+  }
+  await load();
+}
+async function load() {
+  var s = await fetch("/api/auth/get-session");
+  var data = null;
+  try { data = await s.json(); } catch (e) {}
+  if (!s.ok || !data || !data.session || !data.user) {
+    showSignIn();
+    return;
+  }
+  el("signin").hidden = true;
+  el("setup").hidden = false;
+  el("who").textContent = "Signed in as " + (data.user.email || data.user.name || "user") + ".";
+  activeOrgId = data.session.activeOrganizationId || null;
+  var res = await api("/organization/list");
+  if (!res.ok) {
+    el("msg").textContent = (res.data && res.data.message) || "Could not load companies";
+    return;
+  }
+  orgs = res.data || [];
+  renderOrgs();
+}
+el("f").addEventListener("submit", async function (e) {
+  e.preventDefault();
+  el("msg").textContent = "";
+  var body = {
+    providerId: el("providerId").value.trim(),
+    issuer: el("issuer").value.trim(),
+    domain: el("domain").value.trim(),
+    clientId: el("clientId").value.trim(),
+    clientSecret: el("clientSecret").value
+  };
+  el("btn").disabled = true;
+  var r = await fetch("/api/sso/register", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  var data = null;
+  try { data = await r.json(); } catch (e) {}
+  if (r.ok && data && data.ok) {
+    el("clientSecret").value = "";
+    el("f").hidden = true;
+    el("doneProvider").textContent = data.providerId;
+    el("redirect").textContent = data.redirectURI;
+    el("doneMsg").textContent = "This company now has an SSO provider for " + data.domain + ".";
+    el("done").hidden = false;
+    el("btn").disabled = false;
+    return;
+  }
+  el("msg").textContent = (data && data.error) || "Could not register the identity provider.";
+  if (data && data.signIn) showSignIn();
+  el("btn").disabled = false;
+});
+el("again").addEventListener("click", function () {
+  el("done").hidden = true;
+  el("f").hidden = false;
+  el("f").reset();
+  el("msg").textContent = "";
+});
+load();
+</script>
+</body></html>`;
+}
+
 export function acceptInvitationPage(): string {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">

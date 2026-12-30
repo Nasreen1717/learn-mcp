@@ -1,6 +1,7 @@
 import type { createAuth } from "./auth";
 import { handleAcceptInvitation, handleInvitationInfo } from "./invitation-routes";
-import { acceptInvitationPage, chooseCompanyPage, consentPage, signInPage } from "./pages";
+import { acceptInvitationPage, chooseCompanyPage, consentPage, signInPage, ssoSetupPage } from "./pages";
+import { handleSsoRegister } from "./sso-routes";
 
 type Auth = ReturnType<typeof createAuth>;
 
@@ -29,6 +30,10 @@ export async function routeAuth(request: Request, auth: Auth): Promise<Response 
   if (request.method === "GET" && pathname === "/consent") return html(consentPage());
   if (request.method === "GET" && pathname === "/choose-company") return html(chooseCompanyPage());
   if (request.method === "GET" && pathname === "/accept-invitation") return html(acceptInvitationPage());
+  if (request.method === "GET" && pathname === "/sso-setup") return html(ssoSetupPage());
+  if (request.method === "POST" && pathname === "/api/sso/register") {
+    return handleSsoRegister(request, auth);
+  }
   if (request.method === "GET" && pathname === "/api/invitation") {
     return handleInvitationInfo(request, auth);
   }
